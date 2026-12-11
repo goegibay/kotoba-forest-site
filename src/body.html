@@ -1,0 +1,475 @@
+<title>言葉森林 Kotoba Forest</title>
+<meta name="description" content="言葉森林 Kotoba Forest：設定 JLPT 目標，得到專屬的 N5–N1 單字路徑與每日計畫。iOS 與 Android 下載。">
+<meta property="og:title" content="言葉森林 Kotoba Forest">
+<meta property="og:description" content="設定 JLPT 目標，得到專屬的 N5–N1 單字路徑與每日計畫。">
+<meta property="og:image" content="img/zh-TW-7.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;900&family=Noto+Serif+KR:wght@400;900&family=Noto+Sans+TC:wght@300;400;700;900&family=Noto+Sans+SC:wght@300;400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&family=Noto+Sans+Thai:wght@300;400;700;900&family=Noto+Sans:wght@300;400;700;900&display=swap">
+<style>
+/* Layout: 首屏是巨大的 App 名稱海報與大量留白；往下捲沉入深青綠，JLPT 森林三步的在地化商店畫面依序升起；之後白底段落：細線眉標、粗標題第二行換翠綠、淡灰細字內文、細框編號卡。 */
+:root{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --ink:#0B3034;          /* 深青墨 */
+  --ink-2:#6A8285;        /* 淡灰內文 */
+  --line:#D9ECEE;
+  --jade:#2BA8B4;         /* App primaryDark */
+  --jade-text:#14848F;    /* 小字用，過對比 */
+  --mint:#D7F1F4;         /* App primaryLight */
+  --night:#073A3F;        /* 深青綠夜色 */
+  --soft:#F0F9FA;
+  --font-hero:"Zen Old Mincho","Noto Serif JP",serif;
+  --font-head:"Noto Sans TC","Noto Sans",system-ui,sans-serif;
+  --font-body:"Noto Sans TC","Noto Sans","PingFang TC",system-ui,sans-serif;
+  --w:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06191C;--surface:#0B2427;--ink:#E2F4F5;--ink-2:#8DAFB2;--line:#173A3E;--jade:#4FD0DB;--jade-text:#5FD6E0;--mint:#0E3236;--soft:#0A2326;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06191C;--surface:#0B2427;--ink:#E2F4F5;--ink-2:#8DAFB2;--line:#173A3E;--jade:#4FD0DB;--jade-text:#5FD6E0;--mint:#0E3236;--soft:#0A2326;color-scheme:dark}
+html:lang(zh-CN){--font-body:"Noto Sans SC","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans SC","Noto Sans",system-ui,sans-serif}
+html:lang(ko){--font-body:"Noto Sans KR","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans KR","Noto Sans",system-ui,sans-serif;--font-hero:"Noto Serif KR",serif}
+html:lang(th){--font-body:"Noto Sans Thai","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans Thai","Noto Sans",system-ui,sans-serif}
+html:lang(en),html:lang(vi),html:lang(id){--font-body:"Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans",system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.8 var(--font-body);padding-inline:24px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--w);margin-inline:auto}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
+p{margin:0}
+em{font-style:normal;color:var(--jade)}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin-inline:-24px;padding:20px 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);transition:background .3s,color .3s}
+nav.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 18px/1 var(--font-head);white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:7px}
+nav.top ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.top ul a{text-decoration:none;font:700 14px/1 var(--font-head);white-space:nowrap;padding-bottom:4px;border-bottom:1.5px solid transparent}
+nav.top ul a:hover{border-color:currentColor}
+.lang{position:relative;display:flex;align-items:center}
+.lang select{appearance:none;-webkit-appearance:none;font:700 13px/1 var(--font-head);color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 28px 8px 30px;cursor:pointer;max-width:170px}
+.lang select option{color:#0B3034}
+.lang svg{position:absolute;pointer-events:none;opacity:.7}
+.lang .globe{left:10px}.lang .chev{right:9px}
+@media (max-width:900px){nav.top ul{display:none}.lang{margin-left:auto}nav.top{padding-block:14px}}
+
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:10px 20px 10px 16px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);min-width:176px;transition:transform .15s}
+.store:hover{transform:translateY(-2px)}
+.store.primary{background:var(--ink);color:var(--bg)}
+.store svg{flex:none;width:24px;height:24px}
+.store span{display:flex;flex-direction:column;line-height:1.15}
+.store small{font:400 11px/1.2 var(--font-body);opacity:.8}
+.store b{font:700 17px/1.2 var(--font-head)}
+.on-dark .store{border-color:#E2F4F5;color:#E2F4F5}
+.on-dark .store.primary{background:#E2F4F5;color:#073A3F}
+
+/* 首屏＋捲動敘事 */
+.story{position:relative;margin-inline:-24px}
+.js .story{height:340vh}
+.stage{position:relative;overflow:hidden}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh}
+.night{position:absolute;inset:0;background:var(--night);opacity:calc(var(--p,0)*2.4);pointer-events:none}
+.hero{position:relative;padding:72px 24px 56px;max-width:calc(var(--w) + 48px);margin-inline:auto}
+.js .hero{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:6vh;opacity:calc(1 - var(--p,0)*2.6)}
+.hero .ruby{font:400 clamp(13px,1.4vw,17px)/1 var(--font-hero);letter-spacing:1.1em;color:var(--jade-text);margin-bottom:.6em;padding-left:.3em}
+.hero .ruby:empty{display:none}
+.mega{font-family:var(--font-hero);line-height:.98;letter-spacing:.01em;margin:0 0 .3em;font-size:clamp(64px,15vw,210px);font-size:clamp(64px,min(15vw,21vh),210px)}
+.mega span{display:block}
+.mega .a{font-weight:400}
+.mega .b{font-weight:900;color:var(--jade)}
+html:lang(en) .mega,html:lang(th) .mega,html:lang(vi) .mega,html:lang(id) .mega{letter-spacing:-.01em}
+.hero h1{font:900 clamp(22px,2.6vw,34px)/1.35 var(--font-head);max-width:26em;margin-bottom:.5em}
+.hero .lede{color:var(--ink-2);max-width:36em;font-size:clamp(15px,1.3vw,18px);margin-bottom:26px}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:1px;height:34px;background:currentColor;opacity:.4}
+.scrollcue::after{content:"";position:absolute;left:-3px;bottom:0;width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+
+.steps3{color:#E2F4F5;padding:72px 24px 40px;max-width:calc(var(--w) + 48px);margin-inline:auto}
+.js .steps3{position:absolute;inset:0;margin:auto;display:flex;flex-direction:column;padding-top:max(84px,10vh);pointer-events:none}
+.steps3 .eyebrow{color:#7FE0E8}
+.steps3 h2{font:900 clamp(24px,3vw,40px)/1.25 var(--font-head);margin-bottom:3vh}
+.js .steps3 .eyebrow,.js .steps3 h2{opacity:var(--h,0)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,36px);align-items:start}
+.poster{display:flex;flex-direction:column;gap:12px;min-width:0}
+.js .poster{transform:translateY(calc((1 - var(--k,0))*110vh))}
+.poster img{display:block;width:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.js .poster img{width:auto;height:min(58vh,calc((min(100vw,1168px) - 120px)/3*16/9));margin-inline:auto}
+.poster p{font:700 15px/1.45 var(--font-head);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;max-width:300px;margin-inline:auto}
+.poster p b{font:900 26px/1 var(--font-head);color:#7FE0E8}
+@media (max-width:700px){
+  .js .posters{position:relative;display:block;flex:1}
+  .js .poster{position:absolute;left:0;right:0;top:calc(var(--d)*4.5vh);align-items:center}
+  .js .poster img{height:min(54vh,calc(100vw*1.25))}
+  .poster p{font-size:14px;background:rgba(7,58,63,.9);padding:8px 12px;border-radius:10px}
+  .js .steps3{padding-top:max(76px,9vh)}
+}
+.story-cta{display:none}
+.js .story-cta{display:flex;position:absolute;left:0;right:0;bottom:0;padding:0 24px 5vh;justify-content:center;opacity:var(--cta,0);pointer-events:none;z-index:3}
+.js .story[data-cta] .story-cta{pointer-events:auto}
+
+section{padding-block:120px}
+.eyebrow{display:flex;align-items:center;gap:14px;font:700 12px/1.2 var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--jade-text);margin-bottom:22px}
+.eyebrow::before{content:"";width:36px;height:1.5px;background:currentColor;flex:none}
+.h2{font:900 clamp(30px,4vw,50px)/1.2 var(--font-head);letter-spacing:-.01em;max-width:20em;margin-bottom:22px}
+.sub{color:var(--ink-2);max-width:36em;font-size:18px}
+.block-head{margin-bottom:56px}
+@media (max-width:760px){section{padding-block:80px}.block-head{margin-bottom:36px}body{font-size:16px}.sub{font-size:16px}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split>div{min-width:0}
+.split.flip .shots{order:2}
+.shots{display:flex;gap:16px;justify-content:center}
+.shots img{width:min(270px,46%);aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -32px rgba(11,48,52,.45),0 0 0 1px var(--line)}
+.shots.one img{width:min(300px,80%)}
+.shots img+img{margin-top:48px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}.split.flip .shots{order:0}}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--surface)}
+.card .num{font:900 40px/1 var(--font-head);color:var(--jade);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.card h3{font:900 18px/1.35 var(--font-head)}
+.card p{font-size:15px;color:var(--ink-2)}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+
+.ticks{list-style:none;padding:20px 0 0;margin:24px 0 0;display:grid;gap:10px;border-top:1px solid var(--line)}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:16px}
+.ticks li::before{content:"";width:12px;height:1.5px;margin-top:14px;background:var(--jade)}
+
+.growth{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative;margin-top:16px}
+.growth::before{content:"";position:absolute;left:4%;right:4%;top:calc(100% - 74px);height:1.5px;background:linear-gradient(90deg,var(--line),var(--jade))}
+.g{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0}
+.g img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.g:hover img{transform:translateY(-6px) scale(1.05)}
+.g .dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--jade);position:relative;z-index:1}
+.g:last-child .dot{background:var(--jade)}
+.g b{font:900 15px/1 var(--font-head);color:var(--jade-text);font-variant-numeric:tabular-nums}
+.g span{font-size:13px;color:var(--ink-2);line-height:1.45}
+.notes{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.notes div{min-width:0}
+.notes h3{font:900 18px/1.3 var(--font-head);margin-bottom:8px}
+.notes p{font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){
+  .growth{grid-template-columns:1fr;gap:0}
+  .growth::before{left:27px;right:auto;top:20px;bottom:20px;width:1.5px;height:auto;background:linear-gradient(180deg,var(--line),var(--jade))}
+  .g{flex-direction:row;text-align:left;gap:14px;padding-block:6px}
+  .g img{width:56px;order:2}.g .dot{order:1;margin-left:22px}.g b{order:3;width:44px;flex:none}.g span{order:4}
+  .notes{grid-template-columns:1fr;gap:24px}}
+
+.word{display:inline-flex;flex-direction:column;align-items:flex-start;border-left:2px solid var(--jade);padding:4px 0 4px 16px;margin-top:24px}
+.word ruby{font:900 36px/1.2 "Zen Old Mincho",serif}
+.word rt{font:400 12px var(--font-body);color:var(--ink-2);letter-spacing:.1em}
+.word small{font-size:13px;color:var(--ink-2)}
+
+.crew{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.crew div{padding:24px 22px 24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.crew b{font:900 19px/1.3 var(--font-head)}
+.crew span{font-size:15px;color:var(--ink-2)}
+.crew-note{margin-top:22px;font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){.crew{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.crew{grid-template-columns:1fr}}
+
+.who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.who li{background:var(--mint);border-radius:14px;padding:26px 22px;font:700 17px/1.45 var(--font-head);min-width:0}
+@media (max-width:960px){.who{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.who{grid-template-columns:1fr}}
+
+details{border-top:1px solid var(--line);padding-block:24px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:900 18px/1.5 var(--font-head);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px/1 var(--font-body);color:var(--jade);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--ink-2);max-width:44em}
+
+.closing{margin-inline:-24px;background:var(--night);color:#E2F4F5;padding:130px 24px}
+.closing .wrap{display:flex;flex-direction:column;gap:40px}
+.closing h2{font:900 clamp(32px,5vw,66px)/1.2 var(--font-head);max-width:16em}
+.closing h2 em{color:#7FE0E8}
+footer{padding-block:32px 44px;font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer .addr{user-select:all;word-break:break-all}
+
+.dock{display:none}
+@media (max-width:700px){
+  .closing{padding-block:88px}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+  .dock[data-show]{transform:none}
+  .dock a{flex:1;text-align:center;text-decoration:none;font:700 14px/1 var(--font-head);padding:14px 8px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+  .dock a.primary{background:var(--ink);color:var(--bg)}
+  footer{padding-bottom:110px}
+}
+.langhint{position:fixed;right:16px;bottom:84px;z-index:40;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:700 14px/1 var(--font-head);text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4ZM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.1-9.4-9.1-9.4Zm10.4 8.1 2.6-2.7-10.8-6.2c-.5-.3-1-.3-1.3-.1l9.5 9Zm0 2.6-9.5 9c.4.2.9.2 1.3-.1l10.8-6.2-2.6-2.7Zm3.9-4.6-2.9 2.9 2.9 2.9 3.3-1.9c.9-.5.9-1.5 0-2l-3.3-1.9Z"/></symbol>
+</svg>
+<script>document.documentElement.className+=' js';</script>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/icon.png" alt=""><span data-i="brand">言葉森林</span></a>
+  <ul>
+    <li><a href="#jlpt" data-i="nav1">JLPT 森林</a></li>
+    <li><a href="#kana" data-i="nav2">五十音</a></li>
+    <li><a href="#srs" data-i="nav3">記憶方法</a></li>
+    <li><a href="#faq" data-i="nav4">常見問題</a></li>
+  </ul>
+  <label class="lang">
+    <svg class="globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+    <select id="lang" aria-label="Language">
+      <option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ko">한국어</option><option value="th">ภาษาไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option>
+    </select>
+    <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+</div></nav>
+
+<div class="story" id="top">
+  <div class="stage">
+    <div class="night"></div>
+    <header class="hero">
+      <p class="ruby" data-i="ruby">ことば</p>
+      <div class="mega"><span class="a" data-i="megaA">言葉</span><span class="b" data-i="megaB">森林</span></div>
+      <h1 data-i="h1">日檢快到了，<br>單字不知道怎麼背？</h1>
+      <p class="lede" data-i="lede">根據你的 JLPT 目標，制定專屬的單字學習路徑和每日計畫。</p>
+      <div class="stores" data-stores></div>
+      <i class="scrollcue" aria-hidden="true"></i>
+    </header>
+    <div class="steps3">
+      <p class="eyebrow" data-i="stEy">JLPT 森林</p>
+      <h2 data-i="stH">三步，把考前要背的字排好。</h2>
+      <div class="posters">
+        <div class="poster" style="--d:0"><img data-shot="6" alt=""><p><b>1</b><span data-i="p1"></span></p></div>
+        <div class="poster" style="--d:1"><img data-shot="7" alt=""><p><b>2</b><span data-i="p2"></span></p></div>
+        <div class="poster" style="--d:2"><img data-shot="0" alt=""><p><b>3</b><span data-i="p3"></span></p></div>
+      </div>
+    </div>
+    <div class="story-cta on-dark"><div class="stores" data-stores></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="jlpt">
+  <div class="split">
+    <div>
+      <p class="eyebrow" data-i="eyJ"></p>
+      <h2 class="h2" data-i="jH" data-em></h2>
+      <p class="sub" data-i="jP"></p>
+    </div>
+    <div class="shots"><img data-shot="6" alt=""><img data-shot="7" alt=""></div>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="num">01</span><h3 data-i="j1H"></h3><p data-i="j1P"></p></div>
+    <div class="card"><span class="num">02</span><h3 data-i="j2H"></h3><p data-i="j2P"></p></div>
+    <div class="card"><span class="num">03</span><h3 data-i="j3H"></h3><p data-i="j3P"></p></div>
+    <div class="card"><span class="num">04</span><h3 data-i="j4H"></h3><p data-i="j4P"></p></div>
+  </div>
+</section>
+
+<section id="kana">
+  <div class="split flip">
+    <div class="shots one"><img data-shot="1" alt=""></div>
+    <div>
+      <p class="eyebrow" data-i="eyK"></p>
+      <h2 class="h2" data-i="kH" data-em></h2>
+      <p class="sub" data-i="kP"></p>
+      <ul class="ticks"><li data-i="k1"></li><li data-i="k2"></li><li data-i="k3"></li><li data-i="k4"></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="srs">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyS"></p>
+    <h2 class="h2" data-i="sH" data-em></h2>
+    <p class="sub" data-i="sP"></p>
+  </div>
+  <div class="growth">
+    <div class="g"><img src="img/tree_g1_sprout.png" alt=""><i class="dot"></i><b>0h</b><span data-i="g1"></span></div>
+    <div class="g"><img src="img/tree_g2_seedling.png" alt=""><i class="dot"></i><b>12h</b><span data-i="g2"></span></div>
+    <div class="g"><img src="img/tree_g3_small.png" alt=""><i class="dot"></i><b>1d</b><span data-i="g3"></span></div>
+    <div class="g"><img src="img/tree_g4_growing.png" alt=""><i class="dot"></i><b>2d</b><span data-i="g4"></span></div>
+    <div class="g"><img src="img/tree_g5_strong.png" alt=""><i class="dot"></i><b>4d</b><span data-i="g5"></span></div>
+    <div class="g"><img src="img/tree_g6_mature.png" alt=""><i class="dot"></i><b>8d</b><span data-i="g6"></span></div>
+    <div class="g"><img src="img/tree_g7_evergreen.png" alt=""><i class="dot"></i><b>14d</b><span data-i="g7"></span></div>
+  </div>
+  <div class="notes">
+    <div><h3 data-i="n1H"></h3><p data-i="n1P"></p></div>
+    <div><h3 data-i="n2H"></h3><p data-i="n2P"></p></div>
+    <div><h3 data-i="n3H"></h3><p data-i="n3P"></p></div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="split">
+    <div>
+      <p class="eyebrow" data-i="eyW"></p>
+      <h2 class="h2" data-i="wH" data-em></h2>
+      <p class="sub" data-i="wP"></p>
+      <div class="word"><ruby>知り合い<rt>しりあい</rt></ruby><small data-i="wGloss"></small></div>
+      <ul class="ticks"><li data-i="w1"></li><li data-i="w2"></li><li data-i="w3"></li></ul>
+    </div>
+    <div class="shots"><img data-shot="2" alt=""><img data-shot="3" alt=""></div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyG"></p>
+    <h2 class="h2" data-i="gH" data-em></h2>
+    <p class="sub" data-i="gP"></p>
+  </div>
+  <div class="crew">
+    <div><b data-i="c1"></b><span data-i="c1d"></span></div>
+    <div><b data-i="c2"></b><span data-i="c2d"></span></div>
+    <div><b data-i="c3"></b><span data-i="c3d"></span></div>
+    <div><b data-i="c4"></b><span data-i="c4d"></span></div>
+    <div><b data-i="c5"></b><span data-i="c5d"></span></div>
+    <div><b data-i="c6"></b><span data-i="c6d"></span></div>
+  </div>
+  <p class="crew-note" data-i="gNote"></p>
+</section>
+
+<section id="progress">
+  <div class="split flip">
+    <div class="shots"><img data-shot="4" alt=""><img data-shot="5" alt=""></div>
+    <div>
+      <p class="eyebrow" data-i="eyP"></p>
+      <h2 class="h2" data-i="pH" data-em></h2>
+      <p class="sub" data-i="pP"></p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyWho"></p>
+    <h2 class="h2" data-i="whoH"></h2>
+  </div>
+  <ul class="who"><li data-i="who1"></li><li data-i="who2"></li><li data-i="who3"></li><li data-i="who4"></li><li data-i="who5"></li></ul>
+</section>
+
+<section id="faq">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyFaq"></p>
+    <h2 class="h2" data-i="faqH"></h2>
+  </div>
+  <div>
+    <details open><summary data-i="q1"></summary><p data-i="a1"></p></details>
+    <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+    <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+    <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+    <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+  </div>
+</section>
+</main>
+
+<div class="closing on-dark">
+  <div class="wrap">
+    <h2 data-i="closeH"></h2>
+    <div class="stores" data-stores></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span data-i="foot">言葉森林 Kotoba Forest · BetterMe Lab</span>
+  <span><span data-i="contact">聯絡我們</span> <span class="addr">kotobaforest.id@gmail.com</span></span>
+  <a href="https://goegibay.github.io/japanese-vocab-app-privacy/" data-i="privacy">隱私權政策</a>
+</footer>
+
+<div class="dock" data-dock></div>
+
+<script>
+(function(){
+/*I18N*/
+var ALT=/*ALT*/;
+var APP_STORE='https://apps.apple.com/app/id6796181858';
+var PLAY='https://play.google.com/store/apps/details?id=com.kotobaforest.app';
+var HL={'zh-TW':'zh_TW','zh-CN':'zh_CN',en:'en',ko:'ko',th:'th',vi:'vi',id:'id'};
+var AS={'zh-TW':'tw','zh-CN':'','en':'','ko':'kr','th':'th','vi':'vn','id':'id'};
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+function links(l){return {a:APP_STORE.replace('apps.apple.com/','apps.apple.com/'+(AS[l]?AS[l]+'/':''))+(l==='id'?'?l=id':''),p:PLAY+'&hl='+HL[l]}}
+function storeHTML(d,u,pa){
+  var apple='<a class="store'+(pa?' primary':'')+'" href="'+u.a+'" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>'+d.dlApple+'</small><b>App Store</b></span></a>';
+  var play='<a class="store'+(!pa?' primary':'')+'" href="'+u.p+'" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>'+d.dlPlay+'</small><b>Google Play</b></span></a>';
+  return pa?apple+play:play+apple;
+}
+var PREFIX=/*PREFIX*/, LANG=/*LANG*/;
+var DIRS={'zh-TW':'','zh-CN':'zh-CN/','en':'en/','ko':'ko/','th':'th/','vi':'vi/','id':'id/'};
+// 文字已在 HTML 裡（build.py 預先寫入）；JS 只依裝置調整商店按鈕順序、處理語言切換。
+function placeStores(l){
+  var d=T[l], u=links(l), pa=isAndroid?false:(isIOS||l==='zh-TW'||l==='ko');
+  document.querySelectorAll('[data-stores]').forEach(function(el){el.innerHTML=storeHTML(d,u,pa)});
+  var A='<a href="'+u.a+'" target="_blank" rel="noopener"'+(pa?' class="primary"':'')+'>App Store</a>';
+  var P='<a href="'+u.p+'" target="_blank" rel="noopener"'+(!pa?' class="primary"':'')+'>Google Play</a>';
+  document.querySelector('[data-dock]').innerHTML=pa?A+P:P+A;
+}
+function go(l){location.href=PREFIX+DIRS[l]+location.hash.replace(/^#(zh-tw|tw|zh-cn|cn|en|ko|kr|th|vi|vn|id)$/i,'');}
+var MAP={'zh-tw':'zh-TW','tw':'zh-TW','zh-cn':'zh-CN','cn':'zh-CN',en:'en',ko:'ko',kr:'ko',th:'th',vi:'vi',vn:'vi',id:'id'};
+function explicit(){
+  var h=(location.hash||'').slice(1).toLowerCase(); if(MAP[h])return MAP[h];
+  try{var q=new URLSearchParams(location.search).get('lang');if(q&&MAP[q.toLowerCase()])return MAP[q.toLowerCase()]}catch(e){}
+  return null;
+}
+function preferred(){
+  try{var s=localStorage.getItem('kf-lang');if(s&&T[s])return s}catch(e){}
+  var langs=navigator.languages||[navigator.language||''];
+  for(var i=0;i<langs.length;i++){
+    var n=(langs[i]||'').toLowerCase();
+    if(/^zh-(tw|hk|mo)|^zh-hant/.test(n))return 'zh-TW';
+    if(/^zh/.test(n))return 'zh-CN';
+    var p=n.split('-')[0];if(p==='in')p='id';
+    if(['en','ko','th','vi','id'].indexOf(p)>=0)return p;
+  }
+  return null;
+}
+placeStores(LANG);
+var ex=explicit();
+if(ex&&ex!==LANG){go(ex);}
+else{
+  var pf=preferred();
+  if(pf&&pf!==LANG){ // 不自動轉頁（避免搜尋引擎與使用者被導走），只給一個切換連結
+    var opt=document.querySelector('#lang option[value="'+pf+'"]');
+    var hint=document.createElement('a');hint.className='langhint';hint.href=PREFIX+DIRS[pf];hint.lang=pf;
+    hint.textContent=(opt?opt.textContent:pf)+' →';
+    document.getElementById('nav').appendChild(hint);
+  }
+}
+document.getElementById('lang').addEventListener('change',function(e){try{localStorage.setItem('kf-lang',e.target.value)}catch(err){}go(e.target.value);});
+
+var story=document.querySelector('.story'), stage=story.querySelector('.stage'), posters=story.querySelectorAll('.poster'), dock=document.querySelector('[data-dock]'), nav=document.getElementById('nav');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(x){return x<0?0:x>1?1:x}
+function ease(x){return 1-Math.pow(1-x,3)}
+var ticking=false;
+function frame(){
+  ticking=false;
+  var r=story.getBoundingClientRect(), total=story.offsetHeight-innerHeight;
+  var p=total>0?clamp(-r.top/total):0;
+  if(reduce)p=p>0.05?1:0;
+  stage.style.setProperty('--p',p);
+  stage.style.setProperty('--h',clamp((p-0.3)/0.12));
+  posters.forEach(function(el,i){el.style.setProperty('--k',ease(clamp((p-0.34-i*0.12)/0.24)))});
+  var cta=clamp((p-0.86)/0.1);
+  stage.style.setProperty('--cta',cta);
+  if(cta>0.5)story.setAttribute('data-cta','');else story.removeAttribute('data-cta');
+  var dark=r.bottom>nav.offsetHeight&&p>0.18;
+  nav.style.background=dark?'rgba(7,58,63,.9)':'';
+  nav.style.color=dark?'#E2F4F5':'';
+  if(window.scrollY>innerHeight*0.6)dock.setAttribute('data-show','');else dock.removeAttribute('data-show');
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+window.addEventListener('resize',frame);
+frame();
+})();
+</script>

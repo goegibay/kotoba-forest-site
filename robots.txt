@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goegibay.github.io/kotoba-forest-site/sitemap.xml

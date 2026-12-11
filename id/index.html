@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kotoba Forest 言葉森林</title>
+<meta name="description" content="Tentukan target JLPT-mu — dapatkan jalur kosakata N5–N1 dan rencana harian pribadimu. 10.000 kata, beberapa menit sehari.">
+<link rel="canonical" href="https://goegibay.github.io/kotoba-forest-site/id/">
+<link rel="alternate" hreflang="zh-TW" href="https://goegibay.github.io/kotoba-forest-site/">
+<link rel="alternate" hreflang="zh-CN" href="https://goegibay.github.io/kotoba-forest-site/zh-CN/">
+<link rel="alternate" hreflang="en" href="https://goegibay.github.io/kotoba-forest-site/en/">
+<link rel="alternate" hreflang="ko" href="https://goegibay.github.io/kotoba-forest-site/ko/">
+<link rel="alternate" hreflang="th" href="https://goegibay.github.io/kotoba-forest-site/th/">
+<link rel="alternate" hreflang="vi" href="https://goegibay.github.io/kotoba-forest-site/vi/">
+<link rel="alternate" hreflang="id" href="https://goegibay.github.io/kotoba-forest-site/id/">
+<link rel="alternate" hreflang="x-default" href="https://goegibay.github.io/kotoba-forest-site/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goegibay.github.io/kotoba-forest-site/id/">
+<meta property="og:title" content="Kotoba Forest 言葉森林">
+<meta property="og:description" content="Tentukan target JLPT-mu — dapatkan jalur kosakata N5–N1 dan rencana harian pribadimu. 10.000 kata, beberapa menit sehari.">
+<meta property="og:image" content="https://goegibay.github.io/kotoba-forest-site/img/id-7.jpg">
+<meta property="og:locale" content="id_ID">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://goegibay.github.io/kotoba-forest-site/#app",
+   "name": "Kotoba Forest",
+   "alternateName": [
+    "言葉森林"
+   ],
+   "operatingSystem": "iOS, Android",
+   "applicationCategory": "EducationalApplication",
+   "inLanguage": "id",
+   "description": "Tentukan target JLPT-mu — dapatkan jalur kosakata N5–N1 dan rencana harian pribadimu. 10.000 kata.",
+   "url": "https://goegibay.github.io/kotoba-forest-site/id/",
+   "sameAs": [
+    "https://apps.apple.com/app/id6796181858",
+    "https://play.google.com/store/apps/details?id=com.kotobaforest.app"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "id",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Apakah bisa untuk persiapan JLPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bisa. Ikuti diagnosis lalu tentukan jadwal ujian dan target; Hutan JLPT mengubah kata yang belum dikuasai menjadi rencana harian. Sebelum ujian, cek dirimu dengan simulasi berbatas waktu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Belum pernah belajar bahasa Jepang, bisa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bisa. Mulai dari kana di Hutan Pemula; kalau sudah punya dasar, mulai dari N5 dan lanjut sampai N1 sesuai ritmemu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apa bedanya SRS dengan kartu hafalan biasa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kartu biasa mengulang semua kata dengan ritme sama. SRS menyesuaikan waktu dengan ingatanmu, jadi kata yang mudah dilupakan muncul lebih sering."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Bisa di iPhone dan Android?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bisa. Unduh di App Store atau Google Play, lalu masuk dengan akun yang sama untuk melanjutkan progres."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;900&family=Noto+Serif+KR:wght@400;900&family=Noto+Sans+TC:wght@300;400;700;900&family=Noto+Sans+SC:wght@300;400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&family=Noto+Sans+Thai:wght@300;400;700;900&family=Noto+Sans:wght@300;400;700;900&display=swap">
+<style>
+/* Layout: 首屏是巨大的 App 名稱海報與大量留白；往下捲沉入深青綠，JLPT 森林三步的在地化商店畫面依序升起；之後白底段落：細線眉標、粗標題第二行換翠綠、淡灰細字內文、細框編號卡。 */
+:root{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --ink:#0B3034;          /* 深青墨 */
+  --ink-2:#6A8285;        /* 淡灰內文 */
+  --line:#D9ECEE;
+  --jade:#2BA8B4;         /* App primaryDark */
+  --jade-text:#14848F;    /* 小字用，過對比 */
+  --mint:#D7F1F4;         /* App primaryLight */
+  --night:#073A3F;        /* 深青綠夜色 */
+  --soft:#F0F9FA;
+  --font-hero:"Zen Old Mincho","Noto Serif JP",serif;
+  --font-head:"Noto Sans TC","Noto Sans",system-ui,sans-serif;
+  --font-body:"Noto Sans TC","Noto Sans","PingFang TC",system-ui,sans-serif;
+  --w:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06191C;--surface:#0B2427;--ink:#E2F4F5;--ink-2:#8DAFB2;--line:#173A3E;--jade:#4FD0DB;--jade-text:#5FD6E0;--mint:#0E3236;--soft:#0A2326;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06191C;--surface:#0B2427;--ink:#E2F4F5;--ink-2:#8DAFB2;--line:#173A3E;--jade:#4FD0DB;--jade-text:#5FD6E0;--mint:#0E3236;--soft:#0A2326;color-scheme:dark}
+html:lang(zh-CN){--font-body:"Noto Sans SC","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans SC","Noto Sans",system-ui,sans-serif}
+html:lang(ko){--font-body:"Noto Sans KR","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans KR","Noto Sans",system-ui,sans-serif;--font-hero:"Noto Serif KR",serif}
+html:lang(th){--font-body:"Noto Sans Thai","Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans Thai","Noto Sans",system-ui,sans-serif}
+html:lang(en),html:lang(vi),html:lang(id){--font-body:"Noto Sans",system-ui,sans-serif;--font-head:"Noto Sans",system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.8 var(--font-body);padding-inline:24px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--w);margin-inline:auto}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
+p{margin:0}
+em{font-style:normal;color:var(--jade)}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin-inline:-24px;padding:20px 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);transition:background .3s,color .3s}
+nav.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 18px/1 var(--font-head);white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:7px}
+nav.top ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.top ul a{text-decoration:none;font:700 14px/1 var(--font-head);white-space:nowrap;padding-bottom:4px;border-bottom:1.5px solid transparent}
+nav.top ul a:hover{border-color:currentColor}
+.lang{position:relative;display:flex;align-items:center}
+.lang select{appearance:none;-webkit-appearance:none;font:700 13px/1 var(--font-head);color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 28px 8px 30px;cursor:pointer;max-width:170px}
+.lang select option{color:#0B3034}
+.lang svg{position:absolute;pointer-events:none;opacity:.7}
+.lang .globe{left:10px}.lang .chev{right:9px}
+@media (max-width:900px){nav.top ul{display:none}.lang{margin-left:auto}nav.top{padding-block:14px}}
+
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:10px 20px 10px 16px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);min-width:176px;transition:transform .15s}
+.store:hover{transform:translateY(-2px)}
+.store.primary{background:var(--ink);color:var(--bg)}
+.store svg{flex:none;width:24px;height:24px}
+.store span{display:flex;flex-direction:column;line-height:1.15}
+.store small{font:400 11px/1.2 var(--font-body);opacity:.8}
+.store b{font:700 17px/1.2 var(--font-head)}
+.on-dark .store{border-color:#E2F4F5;color:#E2F4F5}
+.on-dark .store.primary{background:#E2F4F5;color:#073A3F}
+
+/* 首屏＋捲動敘事 */
+.story{position:relative;margin-inline:-24px}
+.js .story{height:340vh}
+.stage{position:relative;overflow:hidden}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh}
+.night{position:absolute;inset:0;background:var(--night);opacity:calc(var(--p,0)*2.4);pointer-events:none}
+.hero{position:relative;padding:72px 24px 56px;max-width:calc(var(--w) + 48px);margin-inline:auto}
+.js .hero{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:6vh;opacity:calc(1 - var(--p,0)*2.6)}
+.hero .ruby{font:400 clamp(13px,1.4vw,17px)/1 var(--font-hero);letter-spacing:1.1em;color:var(--jade-text);margin-bottom:.6em;padding-left:.3em}
+.hero .ruby:empty{display:none}
+.mega{font-family:var(--font-hero);line-height:.98;letter-spacing:.01em;margin:0 0 .3em;font-size:clamp(64px,15vw,210px);font-size:clamp(64px,min(15vw,21vh),210px)}
+.mega span{display:block}
+.mega .a{font-weight:400}
+.mega .b{font-weight:900;color:var(--jade)}
+html:lang(en) .mega,html:lang(th) .mega,html:lang(vi) .mega,html:lang(id) .mega{letter-spacing:-.01em}
+.hero h1{font:900 clamp(22px,2.6vw,34px)/1.35 var(--font-head);max-width:26em;margin-bottom:.5em}
+.hero .lede{color:var(--ink-2);max-width:36em;font-size:clamp(15px,1.3vw,18px);margin-bottom:26px}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:1px;height:34px;background:currentColor;opacity:.4}
+.scrollcue::after{content:"";position:absolute;left:-3px;bottom:0;width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+
+.steps3{color:#E2F4F5;padding:72px 24px 40px;max-width:calc(var(--w) + 48px);margin-inline:auto}
+.js .steps3{position:absolute;inset:0;margin:auto;display:flex;flex-direction:column;padding-top:max(84px,10vh);pointer-events:none}
+.steps3 .eyebrow{color:#7FE0E8}
+.steps3 h2{font:900 clamp(24px,3vw,40px)/1.25 var(--font-head);margin-bottom:3vh}
+.js .steps3 .eyebrow,.js .steps3 h2{opacity:var(--h,0)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,36px);align-items:start}
+.poster{display:flex;flex-direction:column;gap:12px;min-width:0}
+.js .poster{transform:translateY(calc((1 - var(--k,0))*110vh))}
+.poster img{display:block;width:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.js .poster img{width:auto;height:min(58vh,calc((min(100vw,1168px) - 120px)/3*16/9));margin-inline:auto}
+.poster p{font:700 15px/1.45 var(--font-head);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;max-width:300px;margin-inline:auto}
+.poster p b{font:900 26px/1 var(--font-head);color:#7FE0E8}
+@media (max-width:700px){
+  .js .posters{position:relative;display:block;flex:1}
+  .js .poster{position:absolute;left:0;right:0;top:calc(var(--d)*4.5vh);align-items:center}
+  .js .poster img{height:min(54vh,calc(100vw*1.25))}
+  .poster p{font-size:14px;background:rgba(7,58,63,.9);padding:8px 12px;border-radius:10px}
+  .js .steps3{padding-top:max(76px,9vh)}
+}
+.story-cta{display:none}
+.js .story-cta{display:flex;position:absolute;left:0;right:0;bottom:0;padding:0 24px 5vh;justify-content:center;opacity:var(--cta,0);pointer-events:none;z-index:3}
+.js .story[data-cta] .story-cta{pointer-events:auto}
+
+section{padding-block:120px}
+.eyebrow{display:flex;align-items:center;gap:14px;font:700 12px/1.2 var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--jade-text);margin-bottom:22px}
+.eyebrow::before{content:"";width:36px;height:1.5px;background:currentColor;flex:none}
+.h2{font:900 clamp(30px,4vw,50px)/1.2 var(--font-head);letter-spacing:-.01em;max-width:20em;margin-bottom:22px}
+.sub{color:var(--ink-2);max-width:36em;font-size:18px}
+.block-head{margin-bottom:56px}
+@media (max-width:760px){section{padding-block:80px}.block-head{margin-bottom:36px}body{font-size:16px}.sub{font-size:16px}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split>div{min-width:0}
+.split.flip .shots{order:2}
+.shots{display:flex;gap:16px;justify-content:center}
+.shots img{width:min(270px,46%);aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px -32px rgba(11,48,52,.45),0 0 0 1px var(--line)}
+.shots.one img{width:min(300px,80%)}
+.shots img+img{margin-top:48px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}.split.flip .shots{order:0}}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--surface)}
+.card .num{font:900 40px/1 var(--font-head);color:var(--jade);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.card h3{font:900 18px/1.35 var(--font-head)}
+.card p{font-size:15px;color:var(--ink-2)}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+
+.ticks{list-style:none;padding:20px 0 0;margin:24px 0 0;display:grid;gap:10px;border-top:1px solid var(--line)}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:16px}
+.ticks li::before{content:"";width:12px;height:1.5px;margin-top:14px;background:var(--jade)}
+
+.growth{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative;margin-top:16px}
+.growth::before{content:"";position:absolute;left:4%;right:4%;top:calc(100% - 74px);height:1.5px;background:linear-gradient(90deg,var(--line),var(--jade))}
+.g{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0}
+.g img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.g:hover img{transform:translateY(-6px) scale(1.05)}
+.g .dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--jade);position:relative;z-index:1}
+.g:last-child .dot{background:var(--jade)}
+.g b{font:900 15px/1 var(--font-head);color:var(--jade-text);font-variant-numeric:tabular-nums}
+.g span{font-size:13px;color:var(--ink-2);line-height:1.45}
+.notes{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.notes div{min-width:0}
+.notes h3{font:900 18px/1.3 var(--font-head);margin-bottom:8px}
+.notes p{font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){
+  .growth{grid-template-columns:1fr;gap:0}
+  .growth::before{left:27px;right:auto;top:20px;bottom:20px;width:1.5px;height:auto;background:linear-gradient(180deg,var(--line),var(--jade))}
+  .g{flex-direction:row;text-align:left;gap:14px;padding-block:6px}
+  .g img{width:56px;order:2}.g .dot{order:1;margin-left:22px}.g b{order:3;width:44px;flex:none}.g span{order:4}
+  .notes{grid-template-columns:1fr;gap:24px}}
+
+.word{display:inline-flex;flex-direction:column;align-items:flex-start;border-left:2px solid var(--jade);padding:4px 0 4px 16px;margin-top:24px}
+.word ruby{font:900 36px/1.2 "Zen Old Mincho",serif}
+.word rt{font:400 12px var(--font-body);color:var(--ink-2);letter-spacing:.1em}
+.word small{font-size:13px;color:var(--ink-2)}
+
+.crew{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.crew div{padding:24px 22px 24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.crew b{font:900 19px/1.3 var(--font-head)}
+.crew span{font-size:15px;color:var(--ink-2)}
+.crew-note{margin-top:22px;font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){.crew{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.crew{grid-template-columns:1fr}}
+
+.who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.who li{background:var(--mint);border-radius:14px;padding:26px 22px;font:700 17px/1.45 var(--font-head);min-width:0}
+@media (max-width:960px){.who{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.who{grid-template-columns:1fr}}
+
+details{border-top:1px solid var(--line);padding-block:24px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:900 18px/1.5 var(--font-head);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px/1 var(--font-body);color:var(--jade);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--ink-2);max-width:44em}
+
+.closing{margin-inline:-24px;background:var(--night);color:#E2F4F5;padding:130px 24px}
+.closing .wrap{display:flex;flex-direction:column;gap:40px}
+.closing h2{font:900 clamp(32px,5vw,66px)/1.2 var(--font-head);max-width:16em}
+.closing h2 em{color:#7FE0E8}
+footer{padding-block:32px 44px;font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer .addr{user-select:all;word-break:break-all}
+
+.dock{display:none}
+@media (max-width:700px){
+  .closing{padding-block:88px}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+  .dock[data-show]{transform:none}
+  .dock a{flex:1;text-align:center;text-decoration:none;font:700 14px/1 var(--font-head);padding:14px 8px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+  .dock a.primary{background:var(--ink);color:var(--bg)}
+  footer{padding-bottom:110px}
+}
+.langhint{position:fixed;right:16px;bottom:84px;z-index:40;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:700 14px/1 var(--font-head);text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4ZM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.1-9.4-9.1-9.4Zm10.4 8.1 2.6-2.7-10.8-6.2c-.5-.3-1-.3-1.3-.1l9.5 9Zm0 2.6-9.5 9c.4.2.9.2 1.3-.1l10.8-6.2-2.6-2.7Zm3.9-4.6-2.9 2.9 2.9 2.9 3.3-1.9c.9-.5.9-1.5 0-2l-3.3-1.9Z"/></symbol>
+</svg>
+<script>document.documentElement.className+=' js';</script>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="../img/icon.png" alt=""><span data-i="brand">Kotoba Forest</span></a>
+  <ul>
+    <li><a href="#jlpt" data-i="nav1">Hutan JLPT</a></li>
+    <li><a href="#kana" data-i="nav2">Kana</a></li>
+    <li><a href="#srs" data-i="nav3">Cara mengingat</a></li>
+    <li><a href="#faq" data-i="nav4">FAQ</a></li>
+  </ul>
+  <label class="lang">
+    <svg class="globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+    <select id="lang" aria-label="Language">
+      <option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ko">한국어</option><option value="th">ภาษาไทย</option><option value="vi">Tiếng Việt</option><option value="id" selected>Bahasa Indonesia</option>
+    </select>
+    <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+</div></nav>
+
+<div class="story" id="top">
+  <div class="stage">
+    <div class="night"></div>
+    <header class="hero">
+      <p class="ruby" data-i="ruby"></p>
+      <div class="mega"><span class="a" data-i="megaA">Kotoba</span><span class="b" data-i="megaB">Forest</span></div>
+      <h1 data-i="h1">Ujian JLPT sudah dekat?<br>Tahu persis kata mana yang harus dihafal.</h1>
+      <p class="lede" data-i="lede">Tentukan target JLPT-mu — dapatkan jalur kosakata N5–N1 dan rencana harian pribadimu. 10.000 kata, beberapa menit sehari.</p>
+      <div class="stores" data-stores><a class="store primary" href="https://play.google.com/store/apps/details?id=com.kotobaforest.app&hl=id" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Dapatkan di</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/id/app/id6796181858?l=id" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Unduh di</small><b>App Store</b></span></a></div>
+      <i class="scrollcue" aria-hidden="true"></i>
+    </header>
+    <div class="steps3">
+      <p class="eyebrow" data-i="stEy">Hutan JLPT</p>
+      <h2 data-i="stH">Tiga langkah menuju rencana kosakata siap ujian.</h2>
+      <div class="posters">
+        <div class="poster" style="--d:0"><img data-shot="6" src="../img/id-6.jpg" alt="Tes diagnosis, temukan kata yang belum dikuasai"><p><b>1</b><span data-i="p1">Ikuti tes diagnosis kosakata</span></p></div>
+        <div class="poster" style="--d:1"><img data-shot="7" src="../img/id-7.jpg" alt="Pilih ujian, dapatkan rencana harian"><p><b>2</b><span data-i="p2">Pilih jadwal ujian dan level target</span></p></div>
+        <div class="poster" style="--d:2"><img data-shot="0" src="../img/id-0.jpg" alt="Hafal kosakata, bangun hutanmu"><p><b>3</b><span data-i="p3">Tanam dan siram setiap hari sampai hari ujian</span></p></div>
+      </div>
+    </div>
+    <div class="story-cta on-dark"><div class="stores" data-stores><a class="store primary" href="https://play.google.com/store/apps/details?id=com.kotobaforest.app&hl=id" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Dapatkan di</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/id/app/id6796181858?l=id" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Unduh di</small><b>App Store</b></span></a></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="jlpt">
+  <div class="split">
+    <div>
+      <p class="eyebrow" data-i="eyJ">Hutan JLPT</p>
+      <h2 class="h2" data-i="jH" data-em>Tidak perlu menebak lagi.<br><em>Setiap hari sampai ujian sudah terencana.</em></h2>
+      <p class="sub" data-i="jP">Ketahui kata mana yang sudah dan belum kamu kuasai. Kata yang belum dikuasai menjadi hutan pribadimu, lengkap dengan rencana tanam dan siram harian sampai hari ujian.</p>
+    </div>
+    <div class="shots"><img data-shot="6" src="../img/id-6.jpg" alt="Tes diagnosis, temukan kata yang belum dikuasai"><img data-shot="7" src="../img/id-7.jpg" alt="Pilih ujian, dapatkan rencana harian"></div>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="num">01</span><h3 data-i="j1H">Diagnosis</h3><p data-i="j1P">Tes cepat 20 soal menemukan kata yang belum kamu kuasai di level target.</p></div>
+    <div class="card"><span class="num">02</span><h3 data-i="j2H">Jadwal ujian</h3><p data-i="j2P">Pilih ujian dan target N5–N1, aplikasi menghitung porsi harian dari sisa hari.</p></div>
+    <div class="card"><span class="num">03</span><h3 data-i="j3H">Hutan pribadi</h3><p data-i="j3P">Kata yang belum dikuasai menjadi hutanmu, tanam dan siram sesuai jadwal.</p></div>
+    <div class="card"><span class="num">04</span><h3 data-i="j4H">Simulasi ujian</h3><p data-i="j4P">Cek kecepatan dan penguasaan dengan simulasi berbatas waktu, lalu buat kartu skor saat target tercapai.</p></div>
+  </div>
+</section>
+
+<section id="kana">
+  <div class="split flip">
+    <div class="shots one"><img data-shot="1" src="../img/id-1.jpg" alt="Pilih hutan sesuai levelmu"></div>
+    <div>
+      <p class="eyebrow" data-i="eyK">Mulai dari kana</p>
+      <h2 class="h2" data-i="kH" data-em>Belum pernah belajar bahasa Jepang?<br><em>Mulai dari hiragana pertamamu.</em></h2>
+      <p class="sub" data-i="kP">Hutan Pemula mengajarkan kana dari nol, supaya kamu bisa membaca dulu sebelum bertemu kanji.</p>
+      <ul class="ticks"><li data-i="k1">Hiragana dan katakana huruf demi huruf, termasuk dakuon dan yōon</li><li data-i="k2">Kuis dengar dan baca kombinasi kana setelah setiap kelompok</li><li data-i="k3">Latihan kontras hiragana × katakana</li><li data-i="k4">Kosakata pemula dalam kana yang menjembatani ke N5</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="srs">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyS">Ingat lebih lama</p>
+    <h2 class="h2" data-i="sH" data-em>Setiap kata kembali<br><em>tepat sebelum kamu lupa.</em></h2>
+    <p class="sub" data-i="sP">Kotoba Forest mengatur jadwal ulang dengan spaced repetition 7 tahap. Jawab benar, jarak pengulangan berikutnya makin panjang; lupa, kata kembali lebih cepat. Beberapa menit sehari, tanpa menghafal semalaman.</p>
+  </div>
+  <div class="growth">
+    <div class="g"><img src="../img/tree_g1_sprout.png" alt=""><i class="dot"></i><b>0h</b><span data-i="g1">Tanam<br>kata baru</span></div>
+    <div class="g"><img src="../img/tree_g2_seedling.png" alt=""><i class="dot"></i><b>12h</b><span data-i="g2">Tunas<br>12 jam lagi</span></div>
+    <div class="g"><img src="../img/tree_g3_small.png" alt=""><i class="dot"></i><b>1d</b><span data-i="g3">Pohon kecil<br>besok</span></div>
+    <div class="g"><img src="../img/tree_g4_growing.png" alt=""><i class="dot"></i><b>2d</b><span data-i="g4">Tumbuh<br>2 hari lagi</span></div>
+    <div class="g"><img src="../img/tree_g5_strong.png" alt=""><i class="dot"></i><b>4d</b><span data-i="g5">Kokoh<br>4 hari lagi</span></div>
+    <div class="g"><img src="../img/tree_g6_mature.png" alt=""><i class="dot"></i><b>8d</b><span data-i="g6">Dewasa<br>8 hari lagi</span></div>
+    <div class="g"><img src="../img/tree_g7_evergreen.png" alt=""><i class="dot"></i><b>14d</b><span data-i="g7">Hijau abadi<br>memori jangka panjang</span></div>
+  </div>
+  <div class="notes">
+    <div><h3 data-i="n1H">Tidak perlu atur jadwal</h3><p data-i="n1P">Pohon mana yang perlu diulang hari ini, aplikasi sudah menghitungnya.</p></div>
+    <div><h3 data-i="n2H">Salah jawab tidak bikin mundur</h3><p data-i="n2P">Pohon yang belum lolos tetap di tahapnya lalu kembali lagi.</p></div>
+    <div><h3 data-i="n3H">Progres terlihat</h3><p data-i="n3P">Setiap kata yang dikuasai membuat hutanmu makin rimbun.</p></div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="split">
+    <div>
+      <p class="eyebrow" data-i="eyW">10.000 kata</p>
+      <h2 class="h2" data-i="wH" data-em>N5 sampai N1, satu kartu satu kata.<br><em>Bacaan, arti, dan contoh sekaligus.</em></h2>
+      <p class="sub" data-i="wP">Belajar per level, dari kosakata sehari-hari N5 sampai kosakata lanjut N2 dan N1. Kanji selalu hadir bersama bacaan, arti, dan contoh kalimat.</p>
+      <div class="word"><ruby>知り合い<rt>しりあい</rt></ruby><small data-i="wGloss">kenalan · N3</small></div>
+      <ul class="ticks"><li data-i="w1">Kana, kanji, arti, dan contoh kalimat</li><li data-i="w2">Audio bahasa Jepang di setiap kata</li><li data-i="w3">Simpan kata untuk diulang nanti</li></ul>
+    </div>
+    <div class="shots"><img data-shot="2" src="../img/id-2.jpg" alt="Kata, contoh kalimat, dan audio sekaligus"><img data-shot="3" src="../img/id-3.jpg" alt="Perpustakaan kata milikmu"></div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyG">Dari mengenali ke mengingat</p>
+    <h2 class="h2" data-i="gH" data-em>Jangan cuma lihat jawaban.<br><em>Coba ingat sendiri katanya.</em></h2>
+    <p class="sub" data-i="gP">Tukar buah kata hasil panen dengan teman hewan. Masing-masing membawa jenis kuis yang berbeda.</p>
+  </div>
+  <div class="crew">
+    <div><b data-i="c1">Kelinci Ejaan</b><span data-i="c1d">Cek kana dan ejaan</span></div>
+    <div><b data-i="c2">Beruang Petinju</b><span data-i="c2d">Kuis kata dalam suit</span></div>
+    <div><b data-i="c3">Rubah Rumpang</b><span data-i="c3d">Kembalikan kata ke kalimat</span></div>
+    <div><b data-i="c4">Lebah Dikte</b><span data-i="c4d">Latih pendengaran</span></div>
+    <div><b data-i="c5">Landak Kalimat</b><span data-i="c5d">Susun kalimat</span></div>
+    <div><b data-i="c6">Kepik Kanji</b><span data-i="c6d">Uji bacaan kanji</span></div>
+  </div>
+  <p class="crew-note" data-i="gNote">Check-in harian dan peti misteri menjaga ritme belajarmu.</p>
+</section>
+
+<section id="progress">
+  <div class="split flip">
+    <div class="shots"><img data-shot="4" src="../img/id-4.jpg" alt="Lihat kemajuanmu setiap hari"><img data-shot="5" src="../img/id-5.jpg" alt="Pahami tren, perkuat kelemahan"></div>
+    <div>
+      <p class="eyebrow" data-i="eyP">Progres terlihat</p>
+      <h2 class="h2" data-i="pH" data-em>Apa yang selesai hari ini,<br><em>dan apa yang perlu diperkuat.</em></h2>
+      <p class="sub" data-i="pP">Streak, akurasi, perkiraan kosakata, dan kata yang menunggu diulang dalam satu halaman. Untuk persiapan JLPT atau belajar sehari-hari, semua tercatat di satu tempat.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyWho">Cocok untuk</p>
+    <h2 class="h2" data-i="whoH">Kotoba Forest cocok untukmu jika</h2>
+  </div>
+  <ul class="who"><li data-i="who1">Kamu sedang persiapan JLPT N5–N1</li><li data-i="who2">Kamu mulai bahasa Jepang dari nol</li><li data-i="who3">Kamu cepat lupa kosakata yang sudah dihafal</li><li data-i="who4">Kamu ingin kebiasaan belajar bahasa Jepang setiap hari</li><li data-i="who5">Kamu ingin progres belajar yang terlihat</li></ul>
+</section>
+
+<section id="faq">
+  <div class="block-head">
+    <p class="eyebrow" data-i="eyFaq">FAQ</p>
+    <h2 class="h2" data-i="faqH">Pertanyaan umum</h2>
+  </div>
+  <div>
+    <details open><summary data-i="q1">Apakah bisa untuk persiapan JLPT?</summary><p data-i="a1">Bisa. Ikuti diagnosis lalu tentukan jadwal ujian dan target; Hutan JLPT mengubah kata yang belum dikuasai menjadi rencana harian. Sebelum ujian, cek dirimu dengan simulasi berbatas waktu.</p></details>
+    <details><summary data-i="q2">Belum pernah belajar bahasa Jepang, bisa?</summary><p data-i="a2">Bisa. Mulai dari kana di Hutan Pemula; kalau sudah punya dasar, mulai dari N5 dan lanjut sampai N1 sesuai ritmemu.</p></details>
+    <details><summary data-i="q3">Apa bedanya SRS dengan kartu hafalan biasa?</summary><p data-i="a3">Kartu biasa mengulang semua kata dengan ritme sama. SRS menyesuaikan waktu dengan ingatanmu, jadi kata yang mudah dilupakan muncul lebih sering.</p></details>
+    <details><summary data-i="q4">Bisa di iPhone dan Android?</summary><p data-i="a4">Bisa. Unduh di App Store atau Google Play, lalu masuk dengan akun yang sama untuk melanjutkan progres.</p></details>
+    <details><summary data-i="q5">Berapa lama setiap hari?</summary><p data-i="a5">Beberapa menit. Aplikasi menunjukkan pohon mana yang perlu ditanam dan disiram hari ini.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="closing on-dark">
+  <div class="wrap">
+    <h2 data-i="closeH">Tanam beberapa pohon sehari,<br><em>sampai hari ujian.</em></h2>
+    <div class="stores" data-stores><a class="store primary" href="https://play.google.com/store/apps/details?id=com.kotobaforest.app&hl=id" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Dapatkan di</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/id/app/id6796181858?l=id" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Unduh di</small><b>App Store</b></span></a></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span data-i="foot">Kotoba Forest</span>
+  <span><span data-i="contact">Kontak</span> <span class="addr">kotobaforest.id@gmail.com</span></span>
+  <a href="https://goegibay.github.io/japanese-vocab-app-privacy/" data-i="privacy">Kebijakan Privasi</a>
+</footer>
+
+<div class="dock" data-dock><a href="https://play.google.com/store/apps/details?id=com.kotobaforest.app&hl=id" target="_blank" rel="noopener" class="primary">Google Play</a><a href="https://apps.apple.com/id/app/id6796181858?l=id" target="_blank" rel="noopener">App Store</a></div>
+
+<script>
+(function(){
+var T={
+'zh-TW':{brand:'言葉森林',nav1:'JLPT 森林',nav2:'五十音',nav3:'記憶方法',nav4:'常見問題',
+megaA:'言葉',megaB:'森林',ruby:'ことば',
+h1:'日檢快到了，<br>單字不知道怎麼背？',lede:'根據你的 JLPT 目標，制定專屬的單字學習路徑和每日計畫。N5 到 N1 共 10,000 字，每天幾分鐘。',
+dlApple:'下載於',dlPlay:'下載於',
+stEy:'JLPT 森林',stH:'三步，把考前要背的字排好。',p1:'做單字診斷，量出現在的程度',p2:'選考試場次與目標等級',p3:'每天照計畫種樹、澆水，一路到考前',
+eyJ:'JLPT 森林',jH:'不用再瞎背。<br>考前每天背什麼，都排好了。',jP:'先量出你會什麼、不會什麼，再把還不會的單字圈成一座專屬森林。每天該種幾棵、澆幾棵，一路規劃到考試那天。',
+j1H:'單字診斷',j1P:'20 題快速診斷，找出你在目標等級還不會的字。',j2H:'設定考期',j2P:'選擇考試場次與 N5–N1 目標，App 依剩餘天數算出每天的份量。',j3H:'專屬森林',j3P:'還不會的字變成你自己的森林，每天照計畫種樹、澆水。',j4H:'模擬測驗',j4P:'考前用限時模擬測驗檢查速度與熟練度，達標還能產生專屬成績卡。',
+eyK:'從五十音開始',kH:'完全沒學過日文，<br>也能從第一個假名開始。',kP:'新手森林帶你從五十音學起，先會讀音，再進主森林學漢字。',k1:'平假名、片假名逐字學習（含濁音、半濁音、拗音）',k2:'每學會一批，馬上做五十音組合的聽讀練習',k3:'平假名 × 片假名同音對照特訓',k4:'全部用假名書寫的入門單字，銜接 N5',
+eyS:'記得住',sH:'在快忘記之前，<br>把字送回你面前。',sP:'言葉森林用 SRS 間隔重複安排複習。答對了，下次複習的間隔拉長；忘記了，就提早再練。每天幾分鐘，不必一次硬背。',
+g1:'播種<br>學新字',g2:'幼苗<br>半天後複習',g3:'小樹<br>隔天',g4:'抽高<br>兩天後',g5:'茁壯<br>四天後',g6:'成樹<br>八天後',g7:'永翠大樹<br>記進長期記憶',
+n1H:'不用自己排進度',n1P:'今天該複習哪幾棵樹，App 會算好。',n2H:'答錯不會倒退',n2P:'這次沒過關的樹會留在原本那一關，時間到了再回來複習。',n3H:'進步看得見',n3P:'每記熟一棵，森林就多一棵大樹。',
+eyW:'10,000 個單字',wH:'N5 到 N1，<br>一個字一張卡，讀音、意思、例句一次學會。',wP:'依等級循序學習，從 N5 的生活用語到 N2、N1 的進階語彙。遇到不熟的漢字，讀音、意思和例句放在一起理解。',w1:'假名、漢字、中英文釋義與例句',w2:'每個單字都有日文發音',w3:'收藏單字，之後集中複習',wGloss:'熟人 · N3',
+eyG:'從看得懂到能回想',gH:'不只看答案，<br>用不同題型把記憶叫回來。',gP:'用複習收成的語彙果換來動物夥伴，每一隻都帶著一種小遊戲。',
+c1:'兔子拼字師',c1d:'確認假名與字形',c2:'拳王小熊',c2d:'猜拳裡考單字',c3:'克漏字狐狸',c3d:'把單字放回句子裡',c4:'聽寫蜂群',c4d:'練習聲音辨識',c5:'造句刺蝟',c5d:'把單字排成句子',c6:'漢字瓢蟲',c6d:'考漢字的讀法',gNote:'每日打卡與神秘寶箱，幫你維持學習節奏。',
+eyP:'看得見進步',pH:'今天完成了什麼，<br>下一步該加強哪裡。',pP:'連續學習天數、作答正確率、估計詞彙量與待複習內容都在一頁。不論是準備下一次日檢，還是建立日常日語能力，都用同一套紀錄追蹤。',
+eyWho:'適合這樣的你',whoH:'如果你是這樣的人',who1:'正在準備日檢 JLPT N5–N1',who2:'完全零基礎，想從五十音開始學日文',who3:'背過日文單字，卻總是很快忘記',who4:'想建立每天的日文學習習慣',who5:'喜歡養成遊戲，希望學習成果看得見',
+eyFaq:'常見問題',faqH:'常見問題',
+q1:'只想準備日檢也適合嗎？',a1:'適合。先做單字診斷、設定考試場次與目標，JLPT 森林會把還不會的字排成每日計畫；考前再用限時模擬測驗檢查準備狀況。',
+q2:'完全沒學過日文可以用嗎？',a2:'可以。從新手森林的五十音開始；有基礎則從 JLPT N5 開始，依自己的節奏前進到 N4、N3、N2 與 N1。',
+q3:'SRS 和一般單字卡有什麼不同？',a3:'一般單字卡讓所有內容用同樣的頻率重複；間隔重複依記憶狀態調整時間，把容易忘記的字安排得更頻繁。',
+q4:'iPhone 和 Android 都能用嗎？',a4:'都可以。iPhone 到 App Store、Android 到 Google Play 下載，用同一個帳號登入就能延續進度。',
+q5:'每天要花多少時間？',a5:'幾分鐘就夠。App 會告訴你今天要種、要澆哪些樹，做完就結束。',
+closeH:'每天種幾棵樹，<br><span>一路背到考試那天。</span>',foot:'言葉森林 Kotoba Forest',contact:'聯絡我們',privacy:'隱私權政策'},
+
+'zh-CN':{brand:'言葉森林',nav1:'JLPT 森林',nav2:'五十音',nav3:'记忆方法',nav4:'常见问题',
+megaA:'言葉',megaB:'森林',ruby:'ことば',
+h1:'能力考快到了，<br>单词不知道怎么背？',lede:'根据你的 JLPT 目标，制定专属的单词学习路径和每日计划。N5 到 N1 共 10,000 词，每天几分钟。',
+dlApple:'下载于',dlPlay:'下载于',
+stEy:'JLPT 森林',stH:'三步，把考前要背的词排好。',p1:'做单词诊断，测出现在的水平',p2:'选考试场次与目标等级',p3:'每天按计划种树、浇水，一路到考前',
+eyJ:'JLPT 森林',jH:'不用再盲背。<br>考前每天背什么，都排好了。',jP:'先测出你会什么、不会什么，再把还不会的单词圈成一座专属森林。每天该种几棵、浇几棵，一路规划到考试那天。',
+j1H:'单词诊断',j1P:'20 题快速诊断，找出你在目标等级还不会的词。',j2H:'设定考期',j2P:'选择考试场次与 N5–N1 目标，App 按剩余天数算出每天的分量。',j3H:'专属森林',j3P:'还不会的词变成你自己的森林，每天按计划种树、浇水。',j4H:'模拟测验',j4P:'考前用限时模拟测验检查速度与熟练度，达标还能生成专属成绩卡。',
+eyK:'从五十音开始',kH:'完全没学过日语，<br>也能从第一个假名开始。',kP:'新手森林带你从五十音学起，先会读音，再进主森林学汉字。',k1:'平假名、片假名逐字学习（含浊音、半浊音、拗音）',k2:'每学会一批，马上做五十音组合的听读练习',k3:'平假名 × 片假名同音对照特训',k4:'全部用假名书写的入门单词，衔接 N5',
+eyS:'记得住',sH:'在快忘记之前，<br>把词送回你面前。',sP:'言葉森林用 SRS 间隔重复安排复习。答对了，下次复习的间隔拉长；忘记了，就提早再练。每天几分钟，不必一次硬背。',
+g1:'播种<br>学新词',g2:'幼苗<br>半天后复习',g3:'小树<br>隔天',g4:'抽高<br>两天后',g5:'茁壮<br>四天后',g6:'成树<br>八天后',g7:'永翠大树<br>记进长期记忆',
+n1H:'不用自己排进度',n1P:'今天该复习哪几棵树，App 会算好。',n2H:'答错不会倒退',n2P:'这次没过关的树会留在原本那一关，时间到了再回来复习。',n3H:'进步看得见',n3P:'每记熟一棵，森林就多一棵大树。',
+eyW:'10,000 个单词',wH:'N5 到 N1，<br>一个词一张卡，读音、意思、例句一次学会。',wP:'按等级循序学习，从 N5 的生活用语到 N2、N1 的进阶语汇。遇到不熟的汉字，读音、意思和例句放在一起理解。',w1:'假名、汉字、中英文释义与例句',w2:'每个单词都有日语发音',w3:'收藏单词，之后集中复习',wGloss:'熟人 · N3',
+eyG:'从看得懂到能回想',gH:'不只看答案，<br>用不同题型把记忆叫回来。',gP:'用复习收成的语汇果换来动物伙伴，每一只都带着一种小游戏。',
+c1:'兔子拼写师',c1d:'确认假名与字形',c2:'拳王小熊',c2d:'猜拳里考单词',c3:'完形狐狸',c3d:'把单词放回句子里',c4:'听写蜂群',c4d:'练习声音辨识',c5:'造句刺猬',c5d:'把单词排成句子',c6:'汉字瓢虫',c6d:'考汉字的读法',gNote:'每日打卡与神秘宝箱，帮你维持学习节奏。',
+eyP:'看得见进步',pH:'今天完成了什么，<br>下一步该加强哪里。',pP:'连续学习天数、答题正确率、估计词汇量与待复习内容都在一页。不论是准备下一次 JLPT，还是建立日常日语能力，都用同一套记录追踪。',
+eyWho:'适合这样的你',whoH:'如果你是这样的人',who1:'正在准备 JLPT N5–N1',who2:'完全零基础，想从五十音开始学日语',who3:'背过日语单词，却总是很快忘记',who4:'想建立每天的日语学习习惯',who5:'喜欢养成游戏，希望学习成果看得见',
+eyFaq:'常见问题',faqH:'常见问题',
+q1:'只想准备 JLPT 也适合吗？',a1:'适合。先做单词诊断、设定考试场次与目标，JLPT 森林会把还不会的词排成每日计划；考前再用限时模拟测验检查准备情况。',
+q2:'完全没学过日语可以用吗？',a2:'可以。从新手森林的五十音开始；有基础则从 JLPT N5 开始，按自己的节奏前进到 N4、N3、N2 与 N1。',
+q3:'SRS 和一般单词卡有什么不同？',a3:'一般单词卡让所有内容以同样的频率重复；间隔重复按记忆状态调整时间，把容易忘记的词安排得更频繁。',
+q4:'iPhone 和 Android 都能用吗？',a4:'都可以。iPhone 到 App Store、Android 到 Google Play 下载，用同一个账号登录就能延续进度。',
+q5:'每天要花多少时间？',a5:'几分钟就够。App 会告诉你今天要种、要浇哪些树，做完就结束。',
+closeH:'每天种几棵树，<br><span>一路背到考试那天。</span>',foot:'言葉森林 Kotoba Forest',contact:'联系我们',privacy:'隐私政策'},
+
+en:{brand:'Kotoba Forest',nav1:'JLPT Forest',nav2:'Kana',nav3:'How it sticks',nav4:'FAQ',
+megaA:'Kotoba',megaB:'Forest',ruby:'',
+h1:'JLPT coming up?<br>Know exactly which words to study.',lede:'Set your JLPT goal and get your own N5–N1 vocabulary path with a daily plan. 10,000 words, a few minutes a day.',
+dlApple:'Download on the',dlPlay:'Get it on',
+stEy:'JLPT Forest',stH:'Three steps to an exam-ready word plan.',p1:'Take a vocabulary diagnosis',p2:'Pick your exam date and target level',p3:'Plant and water a little every day until exam day',
+eyJ:'JLPT Forest',jH:'Stop guessing what to study.<br>Every day until the exam is planned.',jP:'Find out what you know and what you don’t. The words you still need become your own forest, with a daily plant-and-water plan that runs all the way to exam day.',
+j1H:'Diagnosis',j1P:'A quick 20-question check finds the words you still need at your target level.',j2H:'Exam date',j2P:'Pick your exam and an N5–N1 goal. The app works out how much to study each day.',j3H:'Your forest',j3P:'The words you don’t know yet become your forest. Plant and water them on schedule.',j4H:'Mock tests',j4P:'Check your speed and accuracy with timed mock tests, and make a score card when you hit your goal.',
+eyK:'Start from kana',kH:'Never studied Japanese?<br>Start with your first hiragana.',kP:'The Beginner Forest teaches kana from zero, so you can read first and meet the kanji later.',k1:'Hiragana and katakana letter by letter, including dakuon and yōon',k2:'Listening quizzes on kana combos after every batch',k3:'Hiragana × katakana contrast pairs side by side',k4:'Starter words written in kana that lead into N5',
+eyS:'Make it stick',sH:'Each word comes back<br>right before you forget it.',sP:'Kotoba Forest schedules reviews with seven-stage spaced repetition. Get it right and the next review waits longer; forget it and it comes back sooner. A few minutes a day, no cramming.',
+g1:'Plant<br>learn a word',g2:'Sprout<br>review in 12 hours',g3:'Sapling<br>next day',g4:'Growing<br>in 2 days',g5:'Sturdy<br>in 4 days',g6:'Mature<br>in 8 days',g7:'Evergreen<br>in long-term memory',
+n1H:'No schedule to manage',n1P:'The app knows which trees need review today.',n2H:'Mistakes never set you back',n2P:'A tree you don’t pass this time stays at its stage and comes back for review later.',n3H:'Progress you can see',n3P:'Every tree you master becomes a big tree in your forest.',
+eyW:'10,000 words',wH:'N5 to N1, one word per card.<br>Reading, meaning and example together.',wP:'Study level by level, from everyday N5 words to advanced N2 and N1 vocabulary. Kanji always come with their reading, meaning and an example sentence.',w1:'Kana, kanji, meaning and example sentence',w2:'Native Japanese audio for every word',w3:'Save words and review them together later',wGloss:'acquaintance · N3',
+eyG:'From recognizing to recalling',gH:'Don’t just read the answer.<br>Pull the word back from memory.',gP:'Trade the vocab fruit you harvest for animal companions. Each one brings a different kind of quiz.',
+c1:'Spelling Bunny',c1d:'Check kana and spelling',c2:'Boxer Bear',c2d:'Vocab inside rock-paper-scissors',c3:'Cloze Fox',c3d:'Put the word back in a sentence',c4:'Dictation Bees',c4d:'Train your ear',c5:'Sentence Hedgehog',c5d:'Build the sentence',c6:'Kanji Ladybug',c6d:'Test kanji readings',gNote:'Daily check-ins and mystery chests keep your rhythm going.',
+eyP:'Progress you can see',pH:'What you did today,<br>and what to work on next.',pP:'Streak, accuracy, estimated vocabulary and upcoming reviews on one page. Whether you are preparing for the next JLPT or building everyday Japanese, one record tracks it all.',
+eyWho:'Who it’s for',whoH:'Kotoba Forest is for you if',who1:'You are preparing for JLPT N5–N1',who2:'You are starting Japanese from zero',who3:'You learn words and forget them fast',who4:'You want a daily Japanese habit',who5:'You remember more when progress feels visual and playful',
+eyFaq:'FAQ',faqH:'Questions',
+q1:'Is it good for JLPT prep?',a1:'Yes. Take the diagnosis and set your exam and goal; the JLPT Forest turns the words you still need into a daily plan. Before the exam, check yourself with timed mock tests.',
+q2:'I have never studied Japanese. Can I use it?',a2:'Yes. Start with kana in the Beginner Forest. If you already know some, start at JLPT N5 and move through N4, N3, N2 and N1 at your own pace.',
+q3:'How is SRS different from flashcards?',a3:'Ordinary flashcards repeat everything at the same pace. Spaced repetition adjusts timing to your memory, so the words you tend to forget come back more often.',
+q4:'Does it work on iPhone and Android?',a4:'Yes. Get it from the App Store or Google Play and sign in with the same account to keep your progress.',
+q5:'How much time per day?',a5:'A few minutes. The app shows which trees to plant and water today. When they are done, you are done.',
+closeH:'Plant a few trees a day,<br><span>all the way to exam day.</span>',foot:'Kotoba Forest',contact:'Contact',privacy:'Privacy Policy'},
+
+ko:{brand:'코토바 포레스트',nav1:'JLPT 숲',nav2:'오십음도',nav3:'기억 방법',nav4:'자주 묻는 질문',
+megaA:'코토바',megaB:'포레스트',ruby:'',
+h1:'JLPT가 다가오는데<br>어떤 단어부터 외울지 막막하다면',lede:'JLPT 목표에 맞춘 나만의 N5–N1 단어 학습 경로와 매일 계획으로 쉽게 암기하세요. 단어 10,000개, 하루 몇 분.',
+dlApple:'다운로드',dlPlay:'다운로드',
+stEy:'JLPT 숲',stH:'세 단계로 시험 대비 단어 계획 완성.',p1:'단어 진단으로 현재 수준 측정',p2:'시험 회차와 목표 급수 선택',p3:'시험일까지 매일 계획대로 심고 물 주기',
+eyJ:'JLPT 숲',jH:'무작정 외우지 마세요.<br>시험일까지 매일 할 일이 정해집니다.',jP:'아는 단어와 모르는 단어를 먼저 확인하고, 아직 모르는 단어로 나만의 숲을 만듭니다. 매일 몇 그루를 심고 물을 줄지 시험일까지 계획해 드려요.',
+j1H:'단어 진단',j1P:'20문항 진단으로 목표 급수에서 아직 모르는 단어를 찾아요.',j2H:'시험일 설정',j2P:'시험 회차와 N5–N1 목표를 고르면 남은 날짜에 맞춰 하루 분량을 계산해요.',j3H:'나만의 숲',j3P:'모르는 단어가 나만의 숲이 되고, 계획대로 매일 심고 물을 줘요.',j4H:'모의고사',j4P:'제한 시간 모의고사로 속도와 숙련도를 확인하고, 목표를 달성하면 성적 카드를 만들어요.',
+eyK:'오십음도부터',kH:'일본어가 처음이어도<br>첫 히라가나부터 시작할 수 있어요.',kP:'입문 숲에서 오십음도부터 배우고, 읽기를 익힌 뒤 메인 숲에서 한자를 만나요.',k1:'히라가나·가타카나 한 글자씩 (탁음·반탁음·요음 포함)',k2:'배운 글자로 가나 조합 듣기·읽기 퀴즈',k3:'히라가나 × 가타카나 대조 특훈',k4:'가나로만 쓰인 기초 단어로 N5까지 연결',
+eyS:'오래 기억하기',sH:'잊어버리기 직전에<br>그 단어를 다시 보여 줍니다.',sP:'코토바 포레스트는 7단계 간격 반복(SRS)으로 복습 시점을 정해요. 맞히면 다음 복습 간격이 길어지고, 잊으면 더 빨리 다시 나와요. 하루 몇 분이면 충분해요.',
+g1:'씨앗<br>새 단어',g2:'새싹<br>12시간 뒤',g3:'어린 나무<br>다음 날',g4:'자라는 나무<br>2일 뒤',g5:'튼튼한 나무<br>4일 뒤',g6:'다 자란 나무<br>8일 뒤',g7:'상록수<br>장기 기억으로',
+n1H:'일정은 앱이 관리',n1P:'오늘 복습할 나무는 앱이 계산해 둬요.',n2H:'틀려도 뒤로 가지 않아요',n2P:'이번에 통과하지 못한 나무는 그 단계에 머물렀다가 다시 복습하게 돼요.',n3H:'눈에 보이는 성장',n3P:'한 그루를 익힐 때마다 숲에 나무가 늘어요.',
+eyW:'단어 10,000개',wH:'N5부터 N1까지,<br>카드 한 장에 읽기·뜻·예문을 함께.',wP:'급수별로 차근차근, N5 생활 단어부터 N2·N1 고급 어휘까지. 한자는 읽기, 뜻, 예문과 함께 익혀요.',w1:'가나, 한자, 뜻과 예문',w2:'모든 단어에 일본어 발음',w3:'단어를 저장해 두고 모아서 복습',wGloss:'아는 사람 · N3',
+eyG:'아는 것에서 떠올리는 것으로',gH:'답만 보지 말고<br>다양한 문제로 기억을 끌어내세요.',gP:'복습으로 모은 어휘 열매로 동물 친구를 데려오세요. 저마다 다른 미니 게임을 가지고 있어요.',
+c1:'철자 토끼',c1d:'가나와 철자 확인',c2:'권투 곰',c2d:'가위바위보 속 단어 퀴즈',c3:'빈칸 여우',c3d:'단어를 문장 속에',c4:'받아쓰기 벌떼',c4d:'소리 듣고 구별하기',c5:'문장 고슴도치',c5d:'문장 만들기',c6:'한자 무당벌레',c6d:'한자 읽기',gNote:'매일 출석 체크와 미스터리 상자로 학습 리듬을 이어 가요.',
+eyP:'눈에 보이는 진도',pH:'오늘 무엇을 했고<br>다음에 무엇을 보강할지.',pP:'연속 학습일, 정답률, 추정 어휘량, 복습 예정 단어를 한 화면에서. 다음 JLPT 준비든 일상 일본어든 같은 기록으로 꾸준히 확인해요.',
+eyWho:'이런 분께 추천',whoH:'이런 분께 추천합니다',who1:'JLPT N5~N1 시험을 준비하는 분',who2:'오십음도부터 시작하는 완전 입문자',who3:'단어장을 반복해서 봐도 금방 잊는 분',who4:'매일 일본어 공부 습관을 만들고 싶은 분',who5:'단어 암기를 게임처럼 이어 가고 싶은 분',
+eyFaq:'자주 묻는 질문',faqH:'자주 묻는 질문',
+q1:'JLPT 준비만 해도 도움이 되나요?',a1:'네. 단어 진단 후 시험 회차와 목표를 정하면 JLPT 숲이 아직 모르는 단어를 매일 계획으로 정리해 줘요. 시험 전에는 제한 시간 모의고사로 점검하세요.',
+q2:'일본어를 처음 배워도 되나요?',a2:'네. 입문 숲에서 오십음도부터 시작하고, 기초가 있다면 N5부터 N1까지 단계별로 학습할 수 있어요.',
+q3:'간격 반복(SRS)은 단어장과 무엇이 다른가요?',a3:'모든 단어를 같은 속도로 반복하는 대신, 기억 상태에 맞춰 잊기 쉬운 단어를 더 자주 보여 줘요.',
+q4:'iPhone과 Android 모두 되나요?',a4:'네. App Store나 Google Play에서 받고 같은 계정으로 로그인하면 진도가 이어져요.',
+q5:'하루에 얼마나 걸리나요?',a5:'몇 분이면 충분해요. 오늘 심고 물 줄 나무를 앱이 알려 줘요.',
+closeH:'하루 몇 그루씩,<br><span>시험 날까지 함께 키워요.</span>',foot:'코토바 포레스트 Kotoba Forest',contact:'문의',privacy:'개인정보 처리방침'},
+
+th:{brand:'Kotoba Forest',nav1:'ป่า JLPT',nav2:'คานะ',nav3:'วิธีจำ',nav4:'คำถามที่พบบ่อย',
+megaA:'Kotoba',megaB:'Forest',ruby:'',
+h1:'ใกล้สอบ JLPT แล้ว<br>ไม่รู้จะท่องศัพท์ไหนก่อน?',lede:'ตั้งเป้า JLPT รับเส้นทางคำศัพท์ N5–N1 และแผนรายวันของคุณ คำศัพท์ 10,000 คำ วันละไม่กี่นาที',
+dlApple:'ดาวน์โหลดบน',dlPlay:'ดาวน์โหลดบน',
+stEy:'ป่า JLPT',stH:'สามขั้นตอน จัดคำศัพท์ก่อนสอบให้เรียบร้อย',p1:'ทำแบบวินิจฉัยคำศัพท์',p2:'เลือกรอบสอบและระดับเป้าหมาย',p3:'ปลูกและรดน้ำทุกวันตามแผนจนถึงวันสอบ',
+eyJ:'ป่า JLPT',jH:'เลิกท่องแบบเดาสุ่ม<br>ทุกวันจนถึงวันสอบมีแผนให้แล้ว',jP:'รู้ก่อนว่าคุณรู้คำไหน ยังไม่รู้คำไหน คำที่ยังไม่รู้จะกลายเป็นป่าของคุณ พร้อมแผนปลูกและรดน้ำรายวันจนถึงวันสอบ',
+j1H:'วินิจฉัยคำศัพท์',j1P:'แบบทดสอบ 20 ข้อ หาคำที่คุณยังไม่รู้ในระดับเป้าหมาย',j2H:'ตั้งวันสอบ',j2P:'เลือกรอบสอบและเป้าหมาย N5–N1 แอปคำนวณปริมาณรายวันจากจำนวนวันที่เหลือ',j3H:'ป่าของคุณ',j3P:'คำที่ยังไม่รู้กลายเป็นป่าของคุณ ปลูกและรดน้ำตามแผนทุกวัน',j4H:'ข้อสอบจำลอง',j4P:'ทำข้อสอบจำลองแบบจับเวลาเพื่อเช็กความเร็วและความแม่นยำ ทำได้ตามเป้าสร้างการ์ดคะแนนได้',
+eyK:'เริ่มจากคานะ',kH:'ไม่เคยเรียนภาษาญี่ปุ่น<br>ก็เริ่มจากฮิรางานะตัวแรกได้',kP:'ป่ามือใหม่สอนคานะตั้งแต่ศูนย์ อ่านออกก่อน แล้วค่อยเจอคันจิในป่าหลัก',k1:'ฮิรางานะและคาตาคานะทีละตัว (รวมเสียงขุ่นและเสียงควบ)',k2:'ควิซฟังและอ่านชุดคานะผสมหลังเรียนแต่ละชุด',k3:'ชุดเทียบเสียงฮิรางานะ × คาตาคานะ',k4:'คำศัพท์เริ่มต้นที่เขียนด้วยคานะล้วน เชื่อมสู่ N5',
+eyS:'จำได้นาน',sH:'คำศัพท์จะกลับมา<br>ก่อนที่คุณจะลืม',sP:'Kotoba Forest จัดรอบทบทวนด้วยระบบ SRS 7 ขั้น ตอบถูก รอบถัดไปจะห่างออกไป ลืมก็จะกลับมาเร็วขึ้น วันละไม่กี่นาที ไม่ต้องท่องทีเดียวเยอะ ๆ',
+g1:'หว่านเมล็ด<br>เรียนคำใหม่',g2:'ต้นอ่อน<br>12 ชม. ถัดไป',g3:'ต้นเล็ก<br>วันถัดไป',g4:'กำลังโต<br>อีก 2 วัน',g5:'แข็งแรง<br>อีก 4 วัน',g6:'โตเต็มที่<br>อีก 8 วัน',g7:'เขียวชอุ่ม<br>จำได้ระยะยาว',
+n1H:'ไม่ต้องวางแผนเอง',n1P:'วันนี้ต้องทบทวนต้นไหน แอปคำนวณให้แล้ว',n2H:'ตอบผิดก็ไม่ถอยหลัง',n2P:'ต้นไม้ที่ยังไม่ผ่านรอบนี้จะอยู่ขั้นเดิม แล้วกลับมาให้ทบทวนอีกครั้ง',n3H:'เห็นความก้าวหน้า',n3P:'จำได้หนึ่งต้น ป่าก็มีต้นไม้เพิ่มอีกต้น',
+eyW:'คำศัพท์ 10,000 คำ',wH:'N5 ถึง N1 การ์ดละหนึ่งคำ<br>คำอ่าน ความหมาย ตัวอย่างประโยคครบ',wP:'เรียนตามระดับ จากคำในชีวิตประจำวันระดับ N5 ถึงคำศัพท์ระดับสูง N2 และ N1 คันจิมาพร้อมคำอ่าน ความหมาย และตัวอย่างประโยคเสมอ',w1:'คานะ คันจิ ความหมาย และตัวอย่างประโยค',w2:'ทุกคำมีเสียงอ่านภาษาญี่ปุ่น',w3:'บันทึกคำไว้ทบทวนรวมกันทีหลัง',wGloss:'คนรู้จัก · N3',
+eyG:'จากอ่านออก สู่นึกออก',gH:'ไม่ใช่แค่ดูเฉลย<br>ฝึกดึงคำศัพท์ออกจากความจำ',gP:'นำผลคำศัพท์ที่เก็บได้ไปแลกเพื่อนสัตว์ แต่ละตัวมีมินิเกมคนละแบบ',
+c1:'กระต่ายสะกดคำ',c1d:'เช็กคานะและการสะกด',c2:'หมีนักมวย',c2d:'ทายศัพท์ในเกมเป่ายิ้งฉุบ',c3:'จิ้งจอกเติมคำ',c3d:'เติมคำในประโยค',c4:'ฝูงผึ้งตามคำบอก',c4d:'ฝึกฟังเสียง',c5:'เม่นแต่งประโยค',c5d:'เรียงเป็นประโยค',c6:'เต่าทองคันจิ',c6d:'ทดสอบคำอ่านคันจิ',gNote:'เช็กอินรายวันและหีบปริศนา ช่วยให้เรียนต่อเนื่อง',
+eyP:'เห็นความก้าวหน้า',pH:'วันนี้ทำอะไรไปแล้ว<br>และต้องเสริมตรงไหนต่อ',pP:'จำนวนวันต่อเนื่อง ความแม่นยำ คลังศัพท์โดยประมาณ และคำที่รอทบทวน อยู่ในหน้าเดียว จะเตรียมสอบ JLPT หรือเรียนภาษาญี่ปุ่นทุกวัน ก็ติดตามได้ด้วยบันทึกเดียวกัน',
+eyWho:'เหมาะกับใคร',whoH:'เหมาะกับคุณ ถ้าคุณ',who1:'กำลังเตรียมสอบ JLPT N5–N1',who2:'เริ่มภาษาญี่ปุ่นจากศูนย์',who3:'ท่องศัพท์แล้วลืมเร็ว',who4:'อยากสร้างนิสัยเรียนภาษาญี่ปุ่นทุกวัน',who5:'ชอบเกมปลูกและอยากเห็นผลการเรียน',
+eyFaq:'คำถามที่พบบ่อย',faqH:'คำถามที่พบบ่อย',
+q1:'ใช้เตรียมสอบ JLPT ได้ไหม',a1:'ได้ ทำแบบวินิจฉัยแล้วตั้งรอบสอบและเป้าหมาย ป่า JLPT จะจัดคำที่ยังไม่รู้เป็นแผนรายวัน ก่อนสอบเช็กตัวเองด้วยข้อสอบจำลองแบบจับเวลา',
+q2:'ไม่เคยเรียนภาษาญี่ปุ่นเลย ใช้ได้ไหม',a2:'ได้ เริ่มจากคานะในป่ามือใหม่ ถ้ามีพื้นฐานแล้วเริ่มที่ N5 แล้วไปต่อจนถึง N1 ตามจังหวะของคุณ',
+q3:'SRS ต่างจากบัตรคำทั่วไปอย่างไร',a3:'บัตรคำทั่วไปทบทวนทุกคำด้วยจังหวะเดียวกัน แต่ SRS ปรับเวลาตามความจำ คำที่ลืมง่ายจะกลับมาบ่อยขึ้น',
+q4:'ใช้ได้ทั้ง iPhone และ Android ไหม',a4:'ได้ ดาวน์โหลดจาก App Store หรือ Google Play แล้วเข้าสู่ระบบด้วยบัญชีเดียวกันเพื่อเรียนต่อ',
+q5:'ต้องใช้เวลาวันละเท่าไร',a5:'ไม่กี่นาที แอปจะบอกว่าวันนี้ต้องปลูกและรดน้ำต้นไหน',
+closeH:'ปลูกวันละไม่กี่ต้น<br><span>ไปจนถึงวันสอบ</span>',foot:'Kotoba Forest',contact:'ติดต่อเรา',privacy:'นโยบายความเป็นส่วนตัว'},
+
+vi:{brand:'Kotoba Forest',nav1:'Rừng JLPT',nav2:'Bảng chữ cái',nav3:'Cách ghi nhớ',nav4:'Hỏi đáp',
+megaA:'Kotoba',megaB:'Forest',ruby:'',
+h1:'Sắp thi JLPT<br>mà chưa biết học từ nào trước?',lede:'Đặt mục tiêu JLPT — nhận lộ trình từ vựng N5–N1 và kế hoạch mỗi ngày cho riêng bạn. 10.000 từ, mỗi ngày vài phút.',
+dlApple:'Tải về trên',dlPlay:'Tải về trên',
+stEy:'Rừng JLPT',stH:'Ba bước để có kế hoạch từ vựng trước kỳ thi.',p1:'Làm bài chẩn đoán từ vựng',p2:'Chọn kỳ thi và cấp độ mục tiêu',p3:'Mỗi ngày trồng và tưới cây theo kế hoạch đến ngày thi',
+eyJ:'Rừng JLPT',jH:'Không còn học mò.<br>Mỗi ngày đến kỳ thi đều có kế hoạch.',jP:'Biết rõ từ nào bạn đã biết và chưa biết. Những từ chưa biết thành khu rừng riêng của bạn, kèm kế hoạch trồng và tưới mỗi ngày cho đến ngày thi.',
+j1H:'Chẩn đoán',j1P:'Bài kiểm tra nhanh 20 câu tìm ra những từ bạn chưa biết ở cấp mục tiêu.',j2H:'Ngày thi',j2P:'Chọn kỳ thi và mục tiêu N5–N1, app tính lượng từ mỗi ngày theo số ngày còn lại.',j3H:'Khu rừng riêng',j3P:'Từ chưa biết thành khu rừng của bạn, trồng và tưới theo lịch mỗi ngày.',j4H:'Thi thử',j4P:'Kiểm tra tốc độ và độ thành thạo bằng bài thi thử có giới hạn thời gian, đạt mục tiêu thì tạo thẻ điểm.',
+eyK:'Bắt đầu từ kana',kH:'Chưa từng học tiếng Nhật?<br>Bắt đầu từ chữ hiragana đầu tiên.',kP:'Rừng Nhập Môn dạy kana từ số 0, để bạn đọc được trước rồi mới học kanji.',k1:'Hiragana và katakana từng chữ, gồm âm đục và âm ảo',k2:'Quiz nghe và đọc tổ hợp kana sau mỗi nhóm chữ',k3:'Bài đối chiếu hiragana × katakana',k4:'Từ vựng nhập môn viết bằng kana, nối thẳng vào N5',
+eyS:'Nhớ lâu',sH:'Mỗi từ quay lại<br>ngay trước khi bạn quên.',sP:'Kotoba Forest sắp xếp lịch ôn bằng lặp lại ngắt quãng 7 giai đoạn. Trả lời đúng, lần ôn sau cách xa hơn; quên thì từ quay lại sớm hơn. Mỗi ngày vài phút, không cần học nhồi.',
+g1:'Gieo hạt<br>học từ mới',g2:'Mầm<br>sau 12 giờ',g3:'Cây non<br>ngày hôm sau',g4:'Đang lớn<br>sau 2 ngày',g5:'Vững chắc<br>sau 4 ngày',g6:'Trưởng thành<br>sau 8 ngày',g7:'Thường xanh<br>vào trí nhớ dài hạn',
+n1H:'Không cần tự lập lịch',n1P:'Hôm nay cần ôn cây nào, app đã tính sẵn.',n2H:'Sai cũng không lùi lại',n2P:'Cây chưa qua lần này sẽ giữ nguyên giai đoạn rồi quay lại để ôn sau.',n3H:'Thấy rõ tiến bộ',n3P:'Mỗi cây thuộc xong, khu rừng thêm một cây lớn.',
+eyW:'10.000 từ vựng',wH:'Từ N5 đến N1, mỗi thẻ một từ.<br>Cách đọc, nghĩa và ví dụ cùng lúc.',wP:'Học theo từng cấp độ, từ từ vựng đời sống N5 đến từ vựng nâng cao N2, N1. Kanji luôn đi kèm cách đọc, nghĩa và câu ví dụ.',w1:'Kana, kanji, nghĩa và câu ví dụ',w2:'Mỗi từ đều có phát âm tiếng Nhật',w3:'Lưu từ để ôn tập tập trung sau',wGloss:'người quen · N3',
+eyG:'Từ nhận ra đến nhớ lại',gH:'Không chỉ xem đáp án.<br>Hãy gọi từ ra từ trí nhớ.',gP:'Đổi quả từ vựng thu hoạch được lấy bạn động vật, mỗi con có một kiểu mini game riêng.',
+c1:'Thỏ Ghép Chữ',c1d:'Kiểm tra kana và chính tả',c2:'Gấu Quyền Vương',c2d:'Đố từ trong oẳn tù tì',c3:'Cáo Điền Từ',c3d:'Đưa từ trở lại câu',c4:'Bầy Ong Chính Tả',c4d:'Luyện nghe',c5:'Nhím Đặt Câu',c5d:'Ghép thành câu',c6:'Bọ Rùa Hán Tự',c6d:'Kiểm tra cách đọc kanji',gNote:'Điểm danh hằng ngày và rương bí ẩn giúp bạn giữ nhịp học.',
+eyP:'Thấy rõ tiến bộ',pH:'Hôm nay đã làm được gì,<br>tiếp theo cần củng cố đâu.',pP:'Chuỗi ngày học, độ chính xác, ước tính vốn từ và từ cần ôn đều trên một trang. Dù ôn thi JLPT hay học tiếng Nhật hằng ngày, mọi thứ được theo dõi trong cùng một bản ghi.',
+eyWho:'Phù hợp với',whoH:'Kotoba Forest dành cho bạn nếu',who1:'Bạn đang ôn thi JLPT N5–N1',who2:'Bạn bắt đầu tiếng Nhật từ số 0',who3:'Bạn học từ vựng rồi nhanh quên',who4:'Bạn muốn xây thói quen học tiếng Nhật mỗi ngày',who5:'Bạn thích trò chơi nhẹ nhàng và muốn thấy tiến bộ',
+eyFaq:'Hỏi đáp',faqH:'Câu hỏi thường gặp',
+q1:'Dùng để ôn thi JLPT có được không?',a1:'Được. Làm bài chẩn đoán rồi chọn kỳ thi và mục tiêu, Rừng JLPT sẽ biến những từ chưa biết thành kế hoạch mỗi ngày. Trước kỳ thi, kiểm tra lại bằng bài thi thử có giới hạn thời gian.',
+q2:'Chưa học tiếng Nhật bao giờ có dùng được không?',a2:'Được. Bắt đầu với kana ở Rừng Nhập Môn; đã có nền tảng thì bắt đầu từ N5 và học dần đến N1.',
+q3:'SRS khác thẻ từ thông thường thế nào?',a3:'Thẻ từ thông thường lặp lại mọi thứ với cùng nhịp. SRS điều chỉnh thời gian theo trí nhớ, nên từ dễ quên sẽ quay lại thường xuyên hơn.',
+q4:'Dùng được trên cả iPhone và Android không?',a4:'Được. Tải trên App Store hoặc Google Play và đăng nhập cùng tài khoản để học tiếp.',
+q5:'Mỗi ngày mất bao lâu?',a5:'Vài phút. App cho biết hôm nay cần trồng và tưới cây nào.',
+closeH:'Mỗi ngày trồng vài cây,<br><span>cho đến ngày thi.</span>',foot:'Kotoba Forest',contact:'Liên hệ',privacy:'Chính sách quyền riêng tư'},
+
+id:{brand:'Kotoba Forest',nav1:'Hutan JLPT',nav2:'Kana',nav3:'Cara mengingat',nav4:'FAQ',
+megaA:'Kotoba',megaB:'Forest',ruby:'',
+h1:'Ujian JLPT sudah dekat?<br>Tahu persis kata mana yang harus dihafal.',lede:'Tentukan target JLPT-mu — dapatkan jalur kosakata N5–N1 dan rencana harian pribadimu. 10.000 kata, beberapa menit sehari.',
+dlApple:'Unduh di',dlPlay:'Dapatkan di',
+stEy:'Hutan JLPT',stH:'Tiga langkah menuju rencana kosakata siap ujian.',p1:'Ikuti tes diagnosis kosakata',p2:'Pilih jadwal ujian dan level target',p3:'Tanam dan siram setiap hari sampai hari ujian',
+eyJ:'Hutan JLPT',jH:'Tidak perlu menebak lagi.<br>Setiap hari sampai ujian sudah terencana.',jP:'Ketahui kata mana yang sudah dan belum kamu kuasai. Kata yang belum dikuasai menjadi hutan pribadimu, lengkap dengan rencana tanam dan siram harian sampai hari ujian.',
+j1H:'Diagnosis',j1P:'Tes cepat 20 soal menemukan kata yang belum kamu kuasai di level target.',j2H:'Jadwal ujian',j2P:'Pilih ujian dan target N5–N1, aplikasi menghitung porsi harian dari sisa hari.',j3H:'Hutan pribadi',j3P:'Kata yang belum dikuasai menjadi hutanmu, tanam dan siram sesuai jadwal.',j4H:'Simulasi ujian',j4P:'Cek kecepatan dan penguasaan dengan simulasi berbatas waktu, lalu buat kartu skor saat target tercapai.',
+eyK:'Mulai dari kana',kH:'Belum pernah belajar bahasa Jepang?<br>Mulai dari hiragana pertamamu.',kP:'Hutan Pemula mengajarkan kana dari nol, supaya kamu bisa membaca dulu sebelum bertemu kanji.',k1:'Hiragana dan katakana huruf demi huruf, termasuk dakuon dan yōon',k2:'Kuis dengar dan baca kombinasi kana setelah setiap kelompok',k3:'Latihan kontras hiragana × katakana',k4:'Kosakata pemula dalam kana yang menjembatani ke N5',
+eyS:'Ingat lebih lama',sH:'Setiap kata kembali<br>tepat sebelum kamu lupa.',sP:'Kotoba Forest mengatur jadwal ulang dengan spaced repetition 7 tahap. Jawab benar, jarak pengulangan berikutnya makin panjang; lupa, kata kembali lebih cepat. Beberapa menit sehari, tanpa menghafal semalaman.',
+g1:'Tanam<br>kata baru',g2:'Tunas<br>12 jam lagi',g3:'Pohon kecil<br>besok',g4:'Tumbuh<br>2 hari lagi',g5:'Kokoh<br>4 hari lagi',g6:'Dewasa<br>8 hari lagi',g7:'Hijau abadi<br>memori jangka panjang',
+n1H:'Tidak perlu atur jadwal',n1P:'Pohon mana yang perlu diulang hari ini, aplikasi sudah menghitungnya.',n2H:'Salah jawab tidak bikin mundur',n2P:'Pohon yang belum lolos tetap di tahapnya lalu kembali lagi.',n3H:'Progres terlihat',n3P:'Setiap kata yang dikuasai membuat hutanmu makin rimbun.',
+eyW:'10.000 kata',wH:'N5 sampai N1, satu kartu satu kata.<br>Bacaan, arti, dan contoh sekaligus.',wP:'Belajar per level, dari kosakata sehari-hari N5 sampai kosakata lanjut N2 dan N1. Kanji selalu hadir bersama bacaan, arti, dan contoh kalimat.',w1:'Kana, kanji, arti, dan contoh kalimat',w2:'Audio bahasa Jepang di setiap kata',w3:'Simpan kata untuk diulang nanti',wGloss:'kenalan · N3',
+eyG:'Dari mengenali ke mengingat',gH:'Jangan cuma lihat jawaban.<br>Coba ingat sendiri katanya.',gP:'Tukar buah kata hasil panen dengan teman hewan. Masing-masing membawa jenis kuis yang berbeda.',
+c1:'Kelinci Ejaan',c1d:'Cek kana dan ejaan',c2:'Beruang Petinju',c2d:'Kuis kata dalam suit',c3:'Rubah Rumpang',c3d:'Kembalikan kata ke kalimat',c4:'Lebah Dikte',c4d:'Latih pendengaran',c5:'Landak Kalimat',c5d:'Susun kalimat',c6:'Kepik Kanji',c6d:'Uji bacaan kanji',gNote:'Check-in harian dan peti misteri menjaga ritme belajarmu.',
+eyP:'Progres terlihat',pH:'Apa yang selesai hari ini,<br>dan apa yang perlu diperkuat.',pP:'Streak, akurasi, perkiraan kosakata, dan kata yang menunggu diulang dalam satu halaman. Untuk persiapan JLPT atau belajar sehari-hari, semua tercatat di satu tempat.',
+eyWho:'Cocok untuk',whoH:'Kotoba Forest cocok untukmu jika',who1:'Kamu sedang persiapan JLPT N5–N1',who2:'Kamu mulai bahasa Jepang dari nol',who3:'Kamu cepat lupa kosakata yang sudah dihafal',who4:'Kamu ingin kebiasaan belajar bahasa Jepang setiap hari',who5:'Kamu ingin progres belajar yang terlihat',
+eyFaq:'FAQ',faqH:'Pertanyaan umum',
+q1:'Apakah bisa untuk persiapan JLPT?',a1:'Bisa. Ikuti diagnosis lalu tentukan jadwal ujian dan target; Hutan JLPT mengubah kata yang belum dikuasai menjadi rencana harian. Sebelum ujian, cek dirimu dengan simulasi berbatas waktu.',
+q2:'Belum pernah belajar bahasa Jepang, bisa?',a2:'Bisa. Mulai dari kana di Hutan Pemula; kalau sudah punya dasar, mulai dari N5 dan lanjut sampai N1 sesuai ritmemu.',
+q3:'Apa bedanya SRS dengan kartu hafalan biasa?',a3:'Kartu biasa mengulang semua kata dengan ritme sama. SRS menyesuaikan waktu dengan ingatanmu, jadi kata yang mudah dilupakan muncul lebih sering.',
+q4:'Bisa di iPhone dan Android?',a4:'Bisa. Unduh di App Store atau Google Play, lalu masuk dengan akun yang sama untuk melanjutkan progres.',
+q5:'Berapa lama setiap hari?',a5:'Beberapa menit. Aplikasi menunjukkan pohon mana yang perlu ditanam dan disiram hari ini.',
+closeH:'Tanam beberapa pohon sehari,<br><span>sampai hari ujian.</span>',foot:'Kotoba Forest',contact:'Kontak',privacy:'Kebijakan Privasi'}
+};
+
+var ALT={"zh-TW": {"0": "背單字 建立自己的森林", "1": "依你的程度 選適合的森林", "2": "單字・例句・發音 一次學會", "3": "你的專屬 單字庫", "4": "看見每天 的進步", "5": "掌握趨勢 補強弱點", "6": "專屬診斷 找出要補的字", "7": "設定考期 每天有計畫"}, "zh-CN": {"0": "背单词 建立自己的森林", "1": "根据你的水平 选适合的森林", "2": "单词・例句・发音 一次学会", "3": "你的专属 单词库", "4": "看见每天 的进步", "5": "掌握趋势 补强弱点", "6": "专属诊断 找出要补的词", "7": "设定考期 每天有计划"}, "en": {"0": "Learn words, grow your forest", "1": "Pick the forest for your level", "2": "Word, sentence and audio in one", "3": "Your own word library", "4": "See your progress every day", "5": "Spot trends, fix weak spots", "6": "A diagnosis made for you", "7": "Set your exam, get a daily plan"}, "ko": {"0": "단어를 외우며 나만의 숲을 키워요", "1": "내 수준에 맞는 숲을 골라요", "2": "단어·예문·발음 한 번에", "3": "나만의 단어장", "4": "매일의 성장을 눈으로 확인", "5": "추세를 보고 약점을 보완", "6": "나만의 진단으로 보충할 단어 찾기", "7": "시험일을 정하면 매일 계획 완성"}, "th": {"0": "ท่องศัพท์ สร้างป่าของคุณ", "1": "เลือกป่า ที่เหมาะกับคุณ", "2": "ศัพท์ ประโยค เสียง ครบในครั้งเดียว", "3": "คลังศัพท์ ของคุณเอง", "4": "เห็นความก้าวหน้า ทุกวัน", "5": "รู้แนวโน้ม เสริมจุดอ่อน", "6": "วินิจฉัยเฉพาะคุณ หาคำที่ต้องเสริม", "7": "ตั้งวันสอบ มีแผนทุกวัน"}, "vi": {"0": "Học từ vựng, dựng khu rừng riêng", "1": "Chọn khu rừng hợp trình độ bạn", "2": "Từ, câu, phát âm học một lần", "3": "Kho từ vựng của riêng bạn", "4": "Thấy tiến bộ mỗi ngày", "5": "Nắm xu hướng, bù điểm yếu", "6": "Chẩn đoán riêng, tìm từ cần bổ sung", "7": "Chọn kỳ thi, có kế hoạch mỗi ngày"}, "id": {"0": "Hafal kosakata, bangun hutanmu", "1": "Pilih hutan sesuai levelmu", "2": "Kata, contoh kalimat, dan audio sekaligus", "3": "Perpustakaan kata milikmu", "4": "Lihat kemajuanmu setiap hari", "5": "Pahami tren, perkuat kelemahan", "6": "Tes diagnosis, temukan kata yang belum dikuasai", "7": "Pilih ujian, dapatkan rencana harian"}};
+var APP_STORE='https://apps.apple.com/app/id6796181858';
+var PLAY='https://play.google.com/store/apps/details?id=com.kotobaforest.app';
+var HL={'zh-TW':'zh_TW','zh-CN':'zh_CN',en:'en',ko:'ko',th:'th',vi:'vi',id:'id'};
+var AS={'zh-TW':'tw','zh-CN':'','en':'','ko':'kr','th':'th','vi':'vn','id':'id'};
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+function links(l){return {a:APP_STORE.replace('apps.apple.com/','apps.apple.com/'+(AS[l]?AS[l]+'/':''))+(l==='id'?'?l=id':''),p:PLAY+'&hl='+HL[l]}}
+function storeHTML(d,u,pa){
+  var apple='<a class="store'+(pa?' primary':'')+'" href="'+u.a+'" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>'+d.dlApple+'</small><b>App Store</b></span></a>';
+  var play='<a class="store'+(!pa?' primary':'')+'" href="'+u.p+'" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>'+d.dlPlay+'</small><b>Google Play</b></span></a>';
+  return pa?apple+play:play+apple;
+}
+var PREFIX="../", LANG="id";
+var DIRS={'zh-TW':'','zh-CN':'zh-CN/','en':'en/','ko':'ko/','th':'th/','vi':'vi/','id':'id/'};
+// 文字已在 HTML 裡（build.py 預先寫入）；JS 只依裝置調整商店按鈕順序、處理語言切換。
+function placeStores(l){
+  var d=T[l], u=links(l), pa=isAndroid?false:(isIOS||l==='zh-TW'||l==='ko');
+  document.querySelectorAll('[data-stores]').forEach(function(el){el.innerHTML=storeHTML(d,u,pa)});
+  var A='<a href="'+u.a+'" target="_blank" rel="noopener"'+(pa?' class="primary"':'')+'>App Store</a>';
+  var P='<a href="'+u.p+'" target="_blank" rel="noopener"'+(!pa?' class="primary"':'')+'>Google Play</a>';
+  document.querySelector('[data-dock]').innerHTML=pa?A+P:P+A;
+}
+function go(l){location.href=PREFIX+DIRS[l]+location.hash.replace(/^#(zh-tw|tw|zh-cn|cn|en|ko|kr|th|vi|vn|id)$/i,'');}
+var MAP={'zh-tw':'zh-TW','tw':'zh-TW','zh-cn':'zh-CN','cn':'zh-CN',en:'en',ko:'ko',kr:'ko',th:'th',vi:'vi',vn:'vi',id:'id'};
+function explicit(){
+  var h=(location.hash||'').slice(1).toLowerCase(); if(MAP[h])return MAP[h];
+  try{var q=new URLSearchParams(location.search).get('lang');if(q&&MAP[q.toLowerCase()])return MAP[q.toLowerCase()]}catch(e){}
+  return null;
+}
+function preferred(){
+  try{var s=localStorage.getItem('kf-lang');if(s&&T[s])return s}catch(e){}
+  var langs=navigator.languages||[navigator.language||''];
+  for(var i=0;i<langs.length;i++){
+    var n=(langs[i]||'').toLowerCase();
+    if(/^zh-(tw|hk|mo)|^zh-hant/.test(n))return 'zh-TW';
+    if(/^zh/.test(n))return 'zh-CN';
+    var p=n.split('-')[0];if(p==='in')p='id';
+    if(['en','ko','th','vi','id'].indexOf(p)>=0)return p;
+  }
+  return null;
+}
+placeStores(LANG);
+var ex=explicit();
+if(ex&&ex!==LANG){go(ex);}
+else{
+  var pf=preferred();
+  if(pf&&pf!==LANG){ // 不自動轉頁（避免搜尋引擎與使用者被導走），只給一個切換連結
+    var opt=document.querySelector('#lang option[value="'+pf+'"]');
+    var hint=document.createElement('a');hint.className='langhint';hint.href=PREFIX+DIRS[pf];hint.lang=pf;
+    hint.textContent=(opt?opt.textContent:pf)+' →';
+    document.getElementById('nav').appendChild(hint);
+  }
+}
+document.getElementById('lang').addEventListener('change',function(e){try{localStorage.setItem('kf-lang',e.target.value)}catch(err){}go(e.target.value);});
+
+var story=document.querySelector('.story'), stage=story.querySelector('.stage'), posters=story.querySelectorAll('.poster'), dock=document.querySelector('[data-dock]'), nav=document.getElementById('nav');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(x){return x<0?0:x>1?1:x}
+function ease(x){return 1-Math.pow(1-x,3)}
+var ticking=false;
+function frame(){
+  ticking=false;
+  var r=story.getBoundingClientRect(), total=story.offsetHeight-innerHeight;
+  var p=total>0?clamp(-r.top/total):0;
+  if(reduce)p=p>0.05?1:0;
+  stage.style.setProperty('--p',p);
+  stage.style.setProperty('--h',clamp((p-0.3)/0.12));
+  posters.forEach(function(el,i){el.style.setProperty('--k',ease(clamp((p-0.34-i*0.12)/0.24)))});
+  var cta=clamp((p-0.86)/0.1);
+  stage.style.setProperty('--cta',cta);
+  if(cta>0.5)story.setAttribute('data-cta','');else story.removeAttribute('data-cta');
+  var dark=r.bottom>nav.offsetHeight&&p>0.18;
+  nav.style.background=dark?'rgba(7,58,63,.9)':'';
+  nav.style.color=dark?'#E2F4F5':'';
+  if(window.scrollY>innerHeight*0.6)dock.setAttribute('data-show','');else dock.removeAttribute('data-show');
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+window.addEventListener('resize',frame);
+frame();
+})();
+</script>
+
+</body>
+</html>

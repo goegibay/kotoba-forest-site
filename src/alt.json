@@ -1,0 +1,72 @@
+{
+ "zh-TW": {
+  "0": "背單字 建立自己的森林",
+  "1": "依你的程度 選適合的森林",
+  "2": "單字・例句・發音 一次學會",
+  "3": "你的專屬 單字庫",
+  "4": "看見每天 的進步",
+  "5": "掌握趨勢 補強弱點",
+  "6": "專屬診斷 找出要補的字",
+  "7": "設定考期 每天有計畫"
+ },
+ "zh-CN": {
+  "0": "背单词 建立自己的森林",
+  "1": "根据你的水平 选适合的森林",
+  "2": "单词・例句・发音 一次学会",
+  "3": "你的专属 单词库",
+  "4": "看见每天 的进步",
+  "5": "掌握趋势 补强弱点",
+  "6": "专属诊断 找出要补的词",
+  "7": "设定考期 每天有计划"
+ },
+ "en": {
+  "0": "Learn words, grow your forest",
+  "1": "Pick the forest for your level",
+  "2": "Word, sentence and audio in one",
+  "3": "Your own word library",
+  "4": "See your progress every day",
+  "5": "Spot trends, fix weak spots",
+  "6": "A diagnosis made for you",
+  "7": "Set your exam, get a daily plan"
+ },
+ "ko": {
+  "0": "단어를 외우며 나만의 숲을 키워요",
+  "1": "내 수준에 맞는 숲을 골라요",
+  "2": "단어·예문·발음 한 번에",
+  "3": "나만의 단어장",
+  "4": "매일의 성장을 눈으로 확인",
+  "5": "추세를 보고 약점을 보완",
+  "6": "나만의 진단으로 보충할 단어 찾기",
+  "7": "시험일을 정하면 매일 계획 완성"
+ },
+ "th": {
+  "0": "ท่องศัพท์ สร้างป่าของคุณ",
+  "1": "เลือกป่า ที่เหมาะกับคุณ",
+  "2": "ศัพท์ ประโยค เสียง ครบในครั้งเดียว",
+  "3": "คลังศัพท์ ของคุณเอง",
+  "4": "เห็นความก้าวหน้า ทุกวัน",
+  "5": "รู้แนวโน้ม เสริมจุดอ่อน",
+  "6": "วินิจฉัยเฉพาะคุณ หาคำที่ต้องเสริม",
+  "7": "ตั้งวันสอบ มีแผนทุกวัน"
+ },
+ "vi": {
+  "0": "Học từ vựng, dựng khu rừng riêng",
+  "1": "Chọn khu rừng hợp trình độ bạn",
+  "2": "Từ, câu, phát âm học một lần",
+  "3": "Kho từ vựng của riêng bạn",
+  "4": "Thấy tiến bộ mỗi ngày",
+  "5": "Nắm xu hướng, bù điểm yếu",
+  "6": "Chẩn đoán riêng, tìm từ cần bổ sung",
+  "7": "Chọn kỳ thi, có kế hoạch mỗi ngày"
+ },
+ "id": {
+  "0": "Hafal kosakata, bangun hutanmu",
+  "1": "Pilih hutan sesuai levelmu",
+  "2": "Kata, contoh kalimat, dan audio sekaligus",
+  "3": "Perpustakaan kata milikmu",
+  "4": "Lihat kemajuanmu setiap hari",
+  "5": "Pahami tren, perkuat kelemahan",
+  "6": "Tes diagnosis, temukan kata yang belum dikuasai",
+  "7": "Pilih ujian, dapatkan rencana harian"
+ }
+}
