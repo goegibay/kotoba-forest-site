@@ -24,6 +24,7 @@ APP_STORE = "https://apps.apple.com/app/id6796181858"
 PLAY = "https://play.google.com/store/apps/details?id=com.kotobaforest.app"
 HL = {"zh-TW": "zh_TW", "zh-CN": "zh_CN", "en": "en", "ko": "ko", "th": "th", "vi": "vi", "id": "id"}
 AS = {"zh-TW": "tw", "zh-CN": "", "en": "", "ko": "kr", "th": "th", "vi": "vn", "id": "id"}
+PLAY_REF = "&referrer=utm_source%3Dkotoba-site%26utm_medium%3Dweb%26utm_campaign%3D{}"  # Play Console 依 utm_source／utm_campaign 拆來源（CL-05）
 AS_L = {"id": "?l=id"}  # App Store 印尼區網頁預設顯示英文，帶 l=id 才是印尼文 listing
 
 i18n_src = (ROOT / "src/i18n.js").read_text()
@@ -46,7 +47,7 @@ def emify(s):
 
 def store_links(l):
     a = APP_STORE.replace("apps.apple.com/", "apps.apple.com/" + (AS[l] + "/" if AS[l] else "")) + AS_L.get(l, "")
-    return a, PLAY + "&hl=" + HL[l]
+    return a, PLAY + "&hl=" + HL[l] + PLAY_REF.format(l)
 
 
 def store_html(d, a, p, pa):

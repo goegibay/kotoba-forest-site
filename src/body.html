@@ -398,7 +398,7 @@ var AS={'zh-TW':'tw','zh-CN':'','en':'','ko':'kr','th':'th','vi':'vn','id':'id'}
 var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/.test(ua);
-function links(l){return {a:APP_STORE.replace('apps.apple.com/','apps.apple.com/'+(AS[l]?AS[l]+'/':''))+(l==='id'?'?l=id':''),p:PLAY+'&hl='+HL[l]}}
+function links(l){return {a:APP_STORE.replace('apps.apple.com/','apps.apple.com/'+(AS[l]?AS[l]+'/':''))+(l==='id'?'?l=id':''),p:PLAY+'&hl='+HL[l]+'&referrer=utm_source%3Dkotoba-site%26utm_medium%3Dweb%26utm_campaign%3D'+l}}
 function storeHTML(d,u,pa){
   var apple='<a class="store'+(pa?' primary':'')+'" href="'+u.a+'" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>'+d.dlApple+'</small><b>App Store</b></span></a>';
   var play='<a class="store'+(!pa?' primary':'')+'" href="'+u.p+'" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>'+d.dlPlay+'</small><b>Google Play</b></span></a>';
