@@ -15,7 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://goegibay.github.io/kotoba-forest-site/"  # 正式網域定案後改這裡
-LANGS = ["zh-TW", "zh-CN", "en", "ko", "th", "vi", "id"]
+ALL_LANGS = ["zh-TW", "zh-CN", "en", "ko", "th", "vi", "id"]
+# Owner／Reviewer 2026-12-11（CL-01b §4 (c)）：ko／th／vi 沒有母語審，先不發布；要發布時加回這裡
+LANGS = ["zh-TW", "zh-CN", "en", "id"]
 DIR = {"zh-TW": "", "zh-CN": "zh-CN/", "en": "en/", "ko": "ko/", "th": "th/", "vi": "vi/", "id": "id/"}
 OG_LOCALE = {"zh-TW": "zh_TW", "zh-CN": "zh_CN", "en": "en_US", "ko": "ko_KR", "th": "th_TH", "vi": "vi_VN", "id": "id_ID"}
 APP_STORE = "https://apps.apple.com/app/id6796181858"
@@ -97,6 +99,9 @@ def render_body(l, prefix):
     A = f'<a href="{a}" target="_blank" rel="noopener"{ca}>App Store</a>'
     P = f'<a href="{p}" target="_blank" rel="noopener"{cp}>Google Play</a>'
     page = page.replace('<div class="dock" data-dock></div>', f'<div class="dock" data-dock>{A + P if pa else P + A}</div>')
+    for x in ALL_LANGS:
+        if x not in LANGS:
+            page = re.sub(rf'<option value="{x}">[^<]*</option>', "", page)
     page = page.replace(f'<option value="{l}">', f'<option value="{l}" selected>')
     return head, page + tail
 

@@ -380,7 +380,7 @@ footer .addr{user-select:all;word-break:break-all}
 </div>
 
 <footer class="wrap">
-  <span data-i="foot">言葉森林 Kotoba Forest · BetterMe Lab</span>
+  <span data-i="foot">言葉森林 Kotoba Forest</span>
   <span><span data-i="contact">聯絡我們</span> <span class="addr">kotobaforest.id@gmail.com</span></span>
   <a href="https://goegibay.github.io/japanese-vocab-app-privacy/" data-i="privacy">隱私權政策</a>
 </footer>
@@ -415,7 +415,7 @@ function placeStores(l){
   document.querySelector('[data-dock]').innerHTML=pa?A+P:P+A;
 }
 function go(l){location.href=PREFIX+DIRS[l]+location.hash.replace(/^#(zh-tw|tw|zh-cn|cn|en|ko|kr|th|vi|vn|id)$/i,'');}
-var MAP={'zh-tw':'zh-TW','tw':'zh-TW','zh-cn':'zh-CN','cn':'zh-CN',en:'en',ko:'ko',kr:'ko',th:'th',vi:'vi',vn:'vi',id:'id'};
+var MAP={'zh-tw':'zh-TW','tw':'zh-TW','zh-cn':'zh-CN','cn':'zh-CN',en:'en',id:'id'};
 function explicit(){
   var h=(location.hash||'').slice(1).toLowerCase(); if(MAP[h])return MAP[h];
   try{var q=new URLSearchParams(location.search).get('lang');if(q&&MAP[q.toLowerCase()])return MAP[q.toLowerCase()]}catch(e){}
@@ -429,7 +429,7 @@ function preferred(){
     if(/^zh-(tw|hk|mo)|^zh-hant/.test(n))return 'zh-TW';
     if(/^zh/.test(n))return 'zh-CN';
     var p=n.split('-')[0];if(p==='in')p='id';
-    if(['en','ko','th','vi','id'].indexOf(p)>=0)return p;
+    if(['en','id'].indexOf(p)>=0)return p;  // 只建議已發布的語言（ko／th／vi 暫不發布）
   }
   return null;
 }
